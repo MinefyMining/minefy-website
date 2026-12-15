@@ -188,11 +188,14 @@ export default async function SolutionsPage({ params }: Props) {
           if (item.tiers) {
             return (
               <div key={item.id}>
-                <ScrollReveal>
-                  <section
-                    id={item.id}
-                    className="py-20 scroll-mt-24 max-w-6xl mx-auto"
-                  >
+                {/* A vitrine fica fora do ScrollReveal: a seção passa de 10×
+                    a altura da tela em celulares e o limiar de 10% nunca
+                    seria atingido. */}
+                <section
+                  id={item.id}
+                  className="py-20 scroll-mt-24 max-w-6xl mx-auto"
+                >
+                  <ScrollReveal>
                     <div className="text-center mb-12">
                       <span className="text-xs uppercase tracking-wider bg-secondary text-primary px-3 py-1 rounded-md inline-block mb-4">
                         {item.badge}
@@ -291,14 +294,14 @@ export default async function SolutionsPage({ params }: Props) {
                         </div>
                       ))}
                     </div>
-                    {item.industrialShowcase && (
-                      <TabletIndustrialShowcase
-                        data={item.industrialShowcase}
-                        locale={locale}
-                      />
-                    )}
-                  </section>
-                </ScrollReveal>
+                  </ScrollReveal>
+                  {item.industrialShowcase && (
+                    <TabletIndustrialShowcase
+                      data={item.industrialShowcase}
+                      locale={locale}
+                    />
+                  )}
+                </section>
 
                 {index < items.length - 1 && (
                   <div className="h-px bg-border max-w-5xl mx-auto" />

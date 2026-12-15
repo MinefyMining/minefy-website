@@ -177,7 +177,7 @@ export function TabletIndustrialShowcase({ data, locale }: { data: IndustrialSho
               <span className="text-[#A8A699]">{data.kicker}</span>
             </div>
             <h3 className="mt-5 text-5xl font-semibold leading-[0.95] tracking-tight md:text-6xl">
-              {data.titleLead} <span className="text-[#E0BD51]">{data.titleAccent}</span>
+              {data.titleLead}{locale === "zh-CN" ? "" : " "}<span className="text-[#E0BD51]">{data.titleAccent}</span>
             </h3>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-[#CFCDC2]">{data.lede}</p>
           </div>

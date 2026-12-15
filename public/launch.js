@@ -83,7 +83,7 @@ function init() {
  }
  function sizeCab() {
   const w = vw, h = vh, a = CW / CH;
-  const head = innerWidth <= 700 ? 68 : 76, tail = bottom ? bottom.offsetHeight : 90;
+  const head = innerWidth <= 700 ? 68 : 76, tail = (bottom && bottom.offsetHeight) || 56;
   const tall = vertical.matches, usable = h - head - tail, top = head + usable * .5;
   const gapTop = head + 8, gapBottom = tall ? copy.offsetTop - 14 : 0;
   const endH = tall ? Math.min(Math.max(60, gapBottom - gapTop), w / a * 1.135) : Math.min(usable * 1.05, w * .717 / a);
