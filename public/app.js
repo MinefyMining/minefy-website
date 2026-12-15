@@ -112,6 +112,7 @@ function updateScroll(){
 }
 function queueScroll(){if(!scrollQueued){scrollQueued=true;requestAnimationFrame(updateScroll);}}
 window.addEventListener('scroll',queueScroll,{passive:true});window.addEventListener('resize',queueScroll);updateScroll();
+if($('.hero.launch'))import('./launch.js?v=20261215-tablet').catch(()=>{});
 // Decorative loops use no animation time while their section is away from the viewport.
 const visibility=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('in-viewport',e.isIntersecting)),{rootMargin:'80px'});
 [$('.hero'),$('.ticker'),$('.command-frame')].filter(Boolean).forEach(el=>visibility.observe(el));

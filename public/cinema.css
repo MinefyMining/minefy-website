@@ -90,3 +90,59 @@
 @media(max-width:700px){.hero-photo{object-position:67% center}.film-frame{background-position:68% center}}
 
 .hero:not(.in-viewport) .signal-ring:after,.hero:not(.in-viewport) .scroll-icon,.ticker:not(.in-viewport)>div,.command-frame:not(.in-viewport) .equipment-marker.warning .marker-symbol:after{animation-play-state:paused}
+
+/* Minefy · impressão na faixa de vidro sob o visor de cinema/tablet. */
+@supports (width: 1cqw) {
+  /* Os dois contêineres têm dimensões definidas por inset. */
+  #jornada .film-frame[data-scene="6"], #tecnologia #tablet-canvas {
+    container-type: size;
+  }
+  /* Acompanhar o object-position original inclusive na saída do capítulo. */
+  #jornada .film-frame[data-scene="6"] { --mf-align: .66; }
+  #jornada:is([data-chapter="can"],[data-chapter="tablet"],[data-chapter="mobile"]) .film-frame[data-scene="6"] { --mf-align: .70; }
+  #tecnologia #tablet-canvas { --mf-align: .78; }
+  @media (max-width: 700px) {
+    #jornada .film-frame[data-scene="6"] { --mf-align: .68; }
+    #jornada:is([data-chapter="can"],[data-chapter="tablet"]) .film-frame[data-scene="6"] { --mf-align: .90; }
+    #jornada[data-chapter="mobile"] .film-frame[data-scene="6"] { --mf-align: 1; }
+    #jornada:is([data-chapter="tailings"],[data-chapter="truck"]) .film-frame[data-scene="6"] { --mf-align: .80; }
+    #jornada[data-chapter="control"] .film-frame[data-scene="6"] { --mf-align: .85; }
+    #tecnologia #tablet-canvas { --mf-align: .75; }
+  }
+  #jornada .film-frame[data-scene="6"].is-ready::after,
+  #tecnologia #tablet-canvas:has(> img[data-media="cinema/tablet"])::after {
+    /* Projeção na fotografia conceitual de 1672 × 941 em object-fit:cover. */
+    --mf-w: max(100cqw, 100cqh * 1672 / 941);
+    --mf-x: calc((1096 / 1672 - var(--mf-align)) * var(--mf-w) + (var(--mf-align) - .5) * 100cqw);
+    --mf-y: calc(203 / 1672 * var(--mf-w));
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    left: calc(50% + var(--mf-x));
+    top: calc(50% + var(--mf-y));
+    width: calc(132 / 1672 * var(--mf-w));
+    aspect-ratio: 1520 / 320;
+    translate: -50% -50%;
+    transform: translate(0, 0) scale(1) rotate(4.4deg);
+    opacity: .9;
+    background: url("assets/optimized/brand-wordmark.0446c18db9.webp") center/contain no-repeat;
+  }
+  /* No recorte vertical a faixa passa por trás do título já existente. */
+  @media (max-width: 700px) {
+    #jornada .film-frame[data-scene="6"].is-ready::after { opacity: .28; }
+  }
+  /* A câmera externa já move o quadro. Aqui só acompanhamos cinema-drift do img. */
+  @media (prefers-reduced-motion: no-preference) {
+    #jornada .film-frame[data-scene="6"].is-ready::after {
+      --mf-fim: translate(calc(var(--mf-x) * .035), calc(var(--mf-y) * .035)) scale(1.035) rotate(4.4deg);
+      animation: mf-vidro 20s ease-in-out infinite alternate paused;
+    }
+    /* A promoção da resolução cria outro img e reinicia a animação. */
+    #jornada .film-frame[data-scene="6"].is-ready[data-width="1672"]::after { animation-name: mf-vidro-hd; }
+    body:not(.motion-paused) #jornada.story-visible .film-frame[data-scene="6"].is-active.is-ready::after {
+      animation-play-state: running;
+    }
+    @keyframes mf-vidro    { to { transform: var(--mf-fim); } }
+    @keyframes mf-vidro-hd { to { transform: var(--mf-fim); } }
+  }
+}

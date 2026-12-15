@@ -9,6 +9,10 @@ import { TelemetryCard } from "@/components/telemetry-card";
 import { Link } from "@/i18n/navigation";
 import { pageMetadata } from "@/lib/seo";
 import { FaqSection } from "@/components/faq-section";
+import {
+  TabletIndustrialShowcase,
+  type IndustrialShowcase,
+} from "@/components/tablet-industrial-showcase";
 
 type Props = { params: Promise<{ locale: string }> };
 
@@ -64,12 +68,14 @@ export default async function SolutionsPage({ params }: Props) {
     description: string;
     features?: string[];
     tiers?: {
+      key: string;
       name: string;
       example: string;
       image: string;
       description: string;
       specs: string[];
     }[];
+    industrialShowcase?: IndustrialShowcase;
     safetyFeatures?: string[];
     operationalFeatures?: string[];
     image: string;
@@ -202,7 +208,7 @@ export default async function SolutionsPage({ params }: Props) {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                       {item.tiers.map((tier) => (
                         <div
-                          key={tier.name}
+                          key={tier.key}
                           className="group flex flex-col rounded-2xl border border-border bg-card overflow-hidden transition-all duration-300 hover:border-primary/50 hover:-translate-y-1"
                         >
                           {/* Product image — studio stage */}
@@ -271,10 +277,26 @@ export default async function SolutionsPage({ params }: Props) {
                                 </div>
                               ))}
                             </div>
+                            {tier.key === "industrial" &&
+                              item.industrialShowcase && (
+                                <a
+                                  href="#tablet-industrial"
+                                  className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary hover:underline"
+                                >
+                                  {item.industrialShowcase.badge}
+                                  <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                                </a>
+                              )}
                           </div>
                         </div>
                       ))}
                     </div>
+                    {item.industrialShowcase && (
+                      <TabletIndustrialShowcase
+                        data={item.industrialShowcase}
+                        locale={locale}
+                      />
+                    )}
                   </section>
                 </ScrollReveal>
 

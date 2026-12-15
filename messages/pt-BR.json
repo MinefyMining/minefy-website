@@ -346,6 +346,7 @@
         "description": "Três linhas de tablets para cada nível de exigência da operação — do apoio em cabine ao computador veicular embarcado. Você escolhe o grau de robustez; a configuração é dimensionada por operação e confirmada na proposta e na homologação.",
         "tiers": [
           {
+            "key": "comercial",
             "name": "Comercial",
             "example": "Ex.: tablet de última geração + kit veicular robusto",
             "image": "/images/products/tablet-comercial.png",
@@ -358,6 +359,7 @@
             ]
           },
           {
+            "key": "semi",
             "name": "Semi-industrial",
             "example": "Ex.: tablet semi-industrial de última geração",
             "image": "/images/products/tablet-semi.png",
@@ -370,6 +372,7 @@
             ]
           },
           {
+            "key": "industrial",
             "name": "Industrial",
             "example": "Ex.: computador veicular embarcado",
             "image": "/images/products/tablet-industrial.png",
@@ -386,6 +389,143 @@
         "metric": {
           "value": "3",
           "label": "Linhas de robustez"
+        },
+        "industrialShowcase": {
+          "badge": "Novidade Minefy",
+          "kicker": "Linha industrial · Hardware embarcado",
+          "titleLead": "Tablet",
+          "titleAccent": "industrial",
+          "lede": "O operador, a via e os dados da máquina na mesma tela. Instalação fixa na cabine, alimentação pelo veículo e integração com a telemetria ActiSky.",
+          "front": "Frente",
+          "back": "Traseira",
+          "frontAlt": "Frente do tablet industrial Minefy com tela IPS, arte dourada de mineração e protetor IK07",
+          "backAlt": "Traseira do tablet industrial com conector de energia, porta A, porta B e dois terminais de antena",
+          "frontData": [
+            {
+              "value": "1.200",
+              "unit": "nits",
+              "label": "Brilho declarado da tela"
+            },
+            {
+              "value": "IK07",
+              "unit": "",
+              "label": "Protetor frontal"
+            },
+            {
+              "value": "NFC",
+              "unit": "",
+              "label": "Leitura por aproximação"
+            }
+          ],
+          "portsAria": "Conectores do painel traseiro",
+          "portsHint": "Toque em um conector para ver as interfaces.",
+          "ports": [
+            {
+              "key": "power",
+              "label": "Energia",
+              "title": "Alimentação veicular",
+              "spec": "8 a 36 V CC · saída de até 2 A · ACC",
+              "text": "O sinal de ignição (ACC) acompanha as mudanças de estado do veículo, e o supercapacitor ajuda a preservar os dados se a alimentação cair. Adaptador externo de 12 V CC."
+            },
+            {
+              "key": "a",
+              "label": "Porta A",
+              "title": "Dados da máquina",
+              "spec": "1 × CAN · 2 × RS-232 · 1 × RS-485 · 7 × GPIO",
+              "text": "O chicote A reúne a rede CAN, as conexões seriais e os sensores. Dos sete pontos GPIO, quatro são entradas fixas e três são configuráveis por software."
+            },
+            {
+              "key": "b",
+              "label": "Porta B",
+              "title": "Vídeo e rede",
+              "spec": "4 × AHD · 1 × CAN adicional · 1 × RJ45",
+              "text": "O chicote B aceita até quatro câmeras AHD compatíveis, que não acompanham o tablet, além do segundo canal CAN e da rede Ethernet 10/100."
+            },
+            {
+              "key": "ant",
+              "label": "Antenas",
+              "title": "Posicionamento",
+              "spec": "GNSS · RTK via rede opcional · antena com cabo de 5 m",
+              "text": "O cabo de 5 m leva a antena para fora da cabine. Com o módulo RTK opcional, a precisão depende da recepção, da cobertura e do serviço de correção."
+            }
+          ],
+          "zoomOpen": "Ampliar o painel traseiro",
+          "zoomTitle": "Painel traseiro",
+          "close": "Fechar",
+          "explore3d": "Explorar em 3D",
+          "viewerTitle": "Vista 3D ilustrativa",
+          "viewerFrame": "Tablet industrial em 3D",
+          "viewerLoading": "Carregando o modelo 3D…",
+          "contact": "Falar com a Minefy",
+          "featuresKicker": "Tecnologia a bordo",
+          "featuresTitle": "A via, o operador e a máquina. Na mesma tela.",
+          "featuresLede": "O tablet reúne a identificação do operador e os dados do veículo. Com câmeras e software compatíveis, integra os recursos da Minefy Safety.",
+          "features": [
+            {
+              "key": "adas",
+              "name": "ADAS",
+              "title": "Assistência à condução",
+              "text": "Uma câmera voltada para a via permite oferecer assistência à condução, conforme a instalação e o software habilitado.",
+              "caption": "Assistência à condução · cena ilustrativa"
+            },
+            {
+              "key": "dms",
+              "name": "DMS",
+              "title": "Monitoramento do operador",
+              "text": "Com câmera e software compatíveis, o monitoramento do operador pode ajudar a identificar sinais de fadiga e distração.",
+              "caption": "Câmeras ilustrativas · configuração por projeto"
+            },
+            {
+              "key": "nfc",
+              "name": "NFC",
+              "title": "Identificação por aproximação",
+              "text": "Um cartão compatível pode identificar o operador por aproximação, conforme o cadastro e a aplicação de bordo.",
+              "caption": "Placa principal · vista ilustrativa"
+            },
+            {
+              "key": "can",
+              "name": "CAN",
+              "title": "Leitura da rede do veículo",
+              "text": "Dois canais CAN, um em cada porta, permitem a integração com os sinais disponíveis no veículo. Os dados lidos dependem do equipamento e da configuração.",
+              "caption": "Portas A e B · vista traseira"
+            }
+          ],
+          "specsTitle": "Configuração apresentada",
+          "specs": [
+            [
+              "Memória",
+              "4 GB de RAM · 64 GB de armazenamento"
+            ],
+            [
+              "Tela",
+              "IPS multitoque · 1.280 × 800 · 1.200 nits declarados · protetor IK07"
+            ],
+            [
+              "Conectividade",
+              "4G · GNSS · Wi-Fi · Bluetooth · NFC · eSIM"
+            ],
+            [
+              "Posição",
+              "Módulo RTK opcional via rede e antena externa com cabo de 5 m; desempenho dependente de módulo, correções, cobertura e instalação"
+            ],
+            [
+              "Energia",
+              "8 a 36 V CC · saída de até 2 A · ACC · supercapacitor · adaptador de 12 V CC"
+            ],
+            [
+              "Porta A",
+              "2 × RS-232 · 1 × CAN · 1 × RS-485 · 7 × GPIO (4 entradas fixas e 3 configuráveis)"
+            ],
+            [
+              "Porta B",
+              "4 entradas de vídeo AHD · 1 × CAN adicional · 1 × RJ45"
+            ],
+            [
+              "Montagem",
+              "Suporte articulado; a base de fixação depende da cabine"
+            ]
+          ],
+          "note": "Imagens e cenas ilustrativas. Homologação na Anatel em andamento. Câmeras não incluídas. Recursos e desempenho dependem da instalação, da configuração e do software habilitado."
         }
       },
       {
