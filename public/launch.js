@@ -45,7 +45,7 @@ function init() {
  const tools = panorama ? qa('.launch-tools button', panorama) : [];
  const viewer = q('.launch-viewer'), frameBox = viewer && q('.launch-frame', viewer);
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
- const vertical = matchMedia('(max-aspect-ratio: 1199/1000), (max-width: 749px) and (orientation: portrait)');
+ const vertical = matchMedia('not all and (min-aspect-ratio: 6/5), (max-width: 749px) and (orientation: portrait)');
  const off = new AbortController(), signal = off.signal;
  let paused = document.body.classList.contains('motion-paused');
  const snap = () => reduced.matches || paused;
@@ -199,7 +199,7 @@ function init() {
   const s = stage.getBoundingClientRect(), head = innerWidth <= 700 ? 68 : 76;
   const shown = bottom && getComputedStyle(bottom).display !== 'none';
   hero.style.setProperty('--launch-bar', (shown ? bottom.offsetHeight : 0) + 'px');
-  const floor = (shown ? bottom.getBoundingClientRect().top : s.bottom) - 10;
+  const floor = Math.min(shown ? bottom.getBoundingClientRect().top : s.bottom, s.top + innerHeight) - 10;
   const checks = [];
   if (heroTitle && heroCta) checks.push([heroTitle, () => heroCta.getBoundingClientRect().bottom - floor]);
   if (copyTitle) checks.push([copyTitle, () => Math.max(note.getBoundingClientRect().bottom - floor, s.top + head - copy.getBoundingClientRect().top)]);
@@ -261,14 +261,17 @@ function init() {
     const frame = document.createElement('iframe');
     frame.src = viewerSrc(frameBox.dataset.src, snap()); frame.title = frameBox.dataset.title || '';
     frame.setAttribute('allow', 'fullscreen');
-    frame.addEventListener('load', () => frameBox.querySelector('p')?.remove(), {once: true});
+    frame.addEventListener('load', () => {
+     frameBox.querySelector('p')?.remove();
+     frame.contentWindow?.postMessage({type: 'minefy-motion', still: snap()}, location.origin);
+    }, {once: true});
     frameBox.append(frame);
    }, 100)));
   }, {signal});
   // Libera o renderizador secundário ao fechar.
   viewer.addEventListener('close', () => { frameBox.innerHTML = placeholder; request(); }, {signal});
   addEventListener('message', e => {
-   if (e.origin === location.origin && e.data?.type === 'minefy-tablet-3d' && e.data.action === 'close' && viewer.open) viewer.close();
+   if (e.origin === location.origin && e.source === frameBox.querySelector('iframe')?.contentWindow && e.data?.type === 'minefy-tablet-3d' && e.data.action === 'close' && viewer.open) viewer.close();
   }, {signal});
  }
  for (const dialog of [panorama, viewer].filter(Boolean)) {

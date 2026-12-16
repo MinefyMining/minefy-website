@@ -30,7 +30,7 @@ let still=stillFrom(location.search);
 const calm=()=>reduced.matches||still;
 const markStill=()=>document.documentElement.classList.toggle('still',calm());
 markStill();reduced.addEventListener('change',markStill);
-addEventListener('message',e=>{const s=motionMessage(e,location.origin);if(s!==null){still=s;markStill()}});
+addEventListener('message',e=>{const s=motionMessage(e,location.origin,window.parent);if(s!==null){still=s;markStill()}});
 const lerp=(a,b,k)=>a+(b-a)*k, clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
 let chapter=0,model,pose=[-20,12,0,0],raf,drag,picture=0,custom=null,started=false,inMotion=false,views=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -124,8 +124,8 @@ function setView(id){
  started=true;
  if(id==='open'&&chapter!==0)focusChapter(0);
  custom=id;viewState();
- if(!model){poster.src=midia(backs[id]);poster.alt=U.viewAlt[id];return}
  canvas.setAttribute('aria-label',(id==='open'?ch[0].alt:U.viewAlt[id])+U.keys);
+ if(!model){poster.src=midia(backs[id]);poster.alt=U.viewAlt[id];return}
  fly(camera[id]);
 }
 function setFull(on){

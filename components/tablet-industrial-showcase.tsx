@@ -130,6 +130,7 @@ export function TabletIndustrialShowcase({ data, locale }: { data: IndustrialSho
   const zoomBoxRef = useRef<HTMLDivElement>(null);
   const zoomRef = useRef<HTMLDialogElement>(null);
   const viewerRef = useRef<HTMLDialogElement>(null);
+  const frameRef = useRef<HTMLIFrameElement>(null);
 
   useEffect(() => {
     const boxes: [HTMLDivElement | null, (s: { w: number; h: number }) => void][] = [
@@ -148,7 +149,7 @@ export function TabletIndustrialShowcase({ data, locale }: { data: IndustrialSho
   // A vista 3D fica fora da página até o diálogo abrir; ao fechar, o iframe sai.
   useEffect(() => {
     const onMessage = (e: MessageEvent) => {
-      if (e.origin === window.location.origin && e.data?.type === "minefy-tablet-3d" && e.data.action === "close") viewerRef.current?.close();
+      if (e.origin === window.location.origin && e.source === frameRef.current?.contentWindow && e.data?.type === "minefy-tablet-3d" && e.data.action === "close") viewerRef.current?.close();
     };
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
@@ -324,7 +325,7 @@ export function TabletIndustrialShowcase({ data, locale }: { data: IndustrialSho
         </div>
         <div className="relative min-h-0 flex-1 bg-[#0A0A09]">
           {!loaded && <p className="absolute inset-0 grid place-items-center text-xs uppercase tracking-[0.12em] text-[#A9A89B]">{data.viewerLoading}</p>}
-          {frame && <iframe src={`/tablet-3d/index.html?lang=${locale}`} title={data.viewerFrame} allow="fullscreen" onLoad={() => setLoaded(true)} className="absolute inset-0 h-full w-full border-0" />}
+          {frame && <iframe ref={frameRef} src={`/tablet-3d/index.html?lang=${locale}`} title={data.viewerFrame} allow="fullscreen" onLoad={() => setLoaded(true)} className="absolute inset-0 h-full w-full border-0" />}
         </div>
       </dialog>
     </div>

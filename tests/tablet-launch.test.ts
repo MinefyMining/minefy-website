@@ -106,10 +106,12 @@ describe("abertura — comportamento (MIN-783, revisão Codex de 6b5d526)", () =
     expect(stillFrom("?lang=en&still=1")).toBe(true);
     expect(stillFrom("?lang=en")).toBe(false);
     const origin = "https://www.minefymining.com";
-    expect(motionMessage({ origin, data: { type: "minefy-motion", still: true } }, origin)).toBe(true);
-    expect(motionMessage({ origin, data: { type: "minefy-motion", still: false } }, origin)).toBe(false);
-    expect(motionMessage({ origin: "https://outro.example", data: { type: "minefy-motion", still: true } }, origin)).toBeNull();
-    expect(motionMessage({ origin, data: { type: "outra" } }, origin)).toBeNull();
+    const parent = {}, other = {};
+    expect(motionMessage({ origin, source: parent, data: { type: "minefy-motion", still: true } }, origin, parent)).toBe(true);
+    expect(motionMessage({ origin, source: parent, data: { type: "minefy-motion", still: false } }, origin, parent)).toBe(false);
+    expect(motionMessage({ origin: "https://outro.example", source: parent, data: { type: "minefy-motion", still: true } }, origin, parent)).toBeNull();
+    expect(motionMessage({ origin, source: other, data: { type: "minefy-motion", still: true } }, origin, parent)).toBeNull();
+    expect(motionMessage({ origin, source: parent, data: { type: "outra" } }, origin, parent)).toBeNull();
     // A vista 3D usa o mesmo predicado para o voo inicial e as transições; não sobra checagem só de prefers-reduced-motion.
     const app = read(PUBLIC, "tablet-3d", "js", "app.js");
     expect(app.match(/reduced\.matches/g)).toHaveLength(1);
@@ -121,9 +123,11 @@ describe("abertura — comportamento (MIN-783, revisão Codex de 6b5d526)", () =
 
   it("composição vertical e paisagem são mutuamente exclusivas, no CSS e no JS", () => {
     const css = read(PUBLIC, "launch.css"), js = read(PUBLIC, "launch.js");
-    // Vertical até 1199/1000; paisagem a partir de 6/5: a proporção exata de 6/5 cai só na paisagem.
-    expect(css).toContain("@media (max-aspect-ratio:1199/1000),(max-width:749px) and (orientation:portrait)");
-    expect(js).toContain("matchMedia('(max-aspect-ratio: 1199/1000), (max-width: 749px) and (orientation: portrait)')");
+    // Vertical é exatamente o complemento da paisagem (sem lacuna entre 1,199 e 1,2).
+    expect(css).toContain("@media not all and (min-aspect-ratio:6/5),(max-width:749px) and (orientation:portrait)");
+    expect(js).toContain("matchMedia('not all and (min-aspect-ratio: 6/5), (max-width: 749px) and (orientation: portrait)')");
+    // A altura mínima de 560 px cai em qualquer proporção quando a tela é baixa.
+    expect(css).toMatch(/@media \(max-height:540px\)\{\n \.hero\.launch\.is-live \.launch-stage\{min-height:0\}/);
     expect(css).not.toMatch(/max-aspect-ratio:\s*6\/5/);
     // Ajuste pela altura útil em qualquer proporção, com recolhimento do secundário.
     expect(js).toContain("function fit()");
