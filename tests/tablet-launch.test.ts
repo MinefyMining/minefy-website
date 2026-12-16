@@ -119,6 +119,17 @@ describe("abertura — comportamento (MIN-783, revisão Codex de 6b5d526)", () =
     expect(read(PUBLIC, "launch.css")).toContain(".motion-paused .launch-view .launch-installation{transition:none}");
   });
 
+  it("composição vertical e paisagem são mutuamente exclusivas, no CSS e no JS", () => {
+    const css = read(PUBLIC, "launch.css"), js = read(PUBLIC, "launch.js");
+    // Vertical até 1199/1000; paisagem a partir de 6/5: a proporção exata de 6/5 cai só na paisagem.
+    expect(css).toContain("@media (max-aspect-ratio:1199/1000),(max-width:749px) and (orientation:portrait)");
+    expect(js).toContain("matchMedia('(max-aspect-ratio: 1199/1000), (max-width: 749px) and (orientation: portrait)')");
+    expect(css).not.toMatch(/max-aspect-ratio:\s*6\/5/);
+    // Ajuste pela altura útil em qualquer proporção, com recolhimento do secundário.
+    expect(js).toContain("function fit()");
+    expect(css).toContain(".hero.launch.is-tight .hero-copy p");
+  });
+
   it("a instalação revelada fica acessível, inclusive ampliada", () => {
     const js = read(PUBLIC, "launch.js");
     expect(js).toContain("driver.setAttribute('aria-hidden', String(!reveal))");

@@ -92,8 +92,8 @@
 @media (prefers-reduced-motion:reduce){.launch-view .launch-installation{transition:none}}
 
 /* Vertical: a instalação fica entre o título e o texto, sem cobrir a chamada. */
-@media (max-aspect-ratio:6/5),(max-width:749px) and (orientation:portrait){
- .launch-copy{top:auto;bottom:calc(85px + 16px);transform:none;width:calc(100% - var(--gutter)*2);max-width:none}
+@media (max-aspect-ratio:1199/1000),(max-width:749px) and (orientation:portrait){
+ .launch-copy{top:auto;bottom:calc(var(--launch-bar,85px) + 16px);transform:none;width:calc(100% - var(--gutter)*2);max-width:none}
  .launch-copy h2{font-size:min(7.3svh,11.2vw);line-height:1}
  .launch-copy h2 br{display:none}
  .launch-copy h2 em:before{content:' '}
@@ -165,4 +165,7 @@
  .hero.launch.is-live .hero-overline,.hero.launch.is-live .hero-copy p{display:none}
  .hero.launch.is-live .hero-copy{top:84px}
  .hero.launch.is-live h1{font-size:min(13svh,8vw)}
+ .launch-meter{display:none}
 }
+/* Pouco espaço mesmo com o título reduzido (ajustado por launch.js): recolhe o secundário, preserva ações e aviso. */
+.hero.launch.is-tight .hero-copy p,.hero.launch.is-tight .launch-functions,.hero.launch.is-tighter .launch-copy>p{display:none}

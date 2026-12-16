@@ -45,7 +45,7 @@ function init() {
  const tools = panorama ? qa('.launch-tools button', panorama) : [];
  const viewer = q('.launch-viewer'), frameBox = viewer && q('.launch-frame', viewer);
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
- const vertical = matchMedia('(max-aspect-ratio: 6/5), (max-width: 749px) and (orientation: portrait)');
+ const vertical = matchMedia('(max-aspect-ratio: 1199/1000), (max-width: 749px) and (orientation: portrait)');
  const off = new AbortController(), signal = off.signal;
  let paused = document.body.classList.contains('motion-paused');
  const snap = () => reduced.matches || paused;
@@ -187,8 +187,33 @@ function init() {
  for (const type of ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'])
   addEventListener(type, e => { if (playing && interrupts(e.type, e.key, play.contains(e.target))) stop(); }, {passive: true, signal});
 
+ // Ajuste pela altura útil, em qualquer proporção: título e ações cabem entre o cabeçalho e a barra
+ // inferior. Reduz o título aos poucos; se ainda faltar espaço, recolhe o que é secundário (.is-tight).
+ const heroCopy = q('.hero-copy', hero), heroTitle = heroCopy && q('h1', heroCopy), heroCta = heroCopy && q('.button', heroCopy);
+ const copyTitle = q('h2', copy), note = q('.launch-note', copy) || copy;
+ function fit() {
+  hero.classList.remove('is-tight', 'is-tighter');
+  [heroTitle, copyTitle].forEach(el => el && (el.style.fontSize = ''));
+  const moved = [...opening, copy].map(el => [el, el.style.translate]);
+  moved.forEach(([el]) => { el.style.translate = '0 0'; });
+  const s = stage.getBoundingClientRect(), head = innerWidth <= 700 ? 68 : 76;
+  const shown = bottom && getComputedStyle(bottom).display !== 'none';
+  hero.style.setProperty('--launch-bar', (shown ? bottom.offsetHeight : 0) + 'px');
+  const floor = (shown ? bottom.getBoundingClientRect().top : s.bottom) - 10;
+  const checks = [];
+  if (heroTitle && heroCta) checks.push([heroTitle, () => heroCta.getBoundingClientRect().bottom - floor]);
+  if (copyTitle) checks.push([copyTitle, () => Math.max(note.getBoundingClientRect().bottom - floor, s.top + head - copy.getBoundingClientRect().top)]);
+  const shrink = ([title, over]) => {
+   let size = parseFloat(getComputedStyle(title).fontSize);
+   for (let i = 0; i < 9 && over() > 0 && size > 28; i++) { size = Math.max(28, size * .9); title.style.fontSize = size.toFixed(1) + 'px'; }
+  };
+  checks.forEach(shrink);
+  for (const level of ['is-tight', 'is-tighter'])
+   if (checks.some(([, over]) => over() > 0)) { hero.classList.add(level); checks.forEach(shrink); }
+  moved.forEach(([el, value]) => { el.style.translate = value; });
+ }
  function resize() {
-  measure(); sizeCab();
+  fit(); measure(); sizeCab();
   range = Math.max(1, hero.offsetHeight - stage.offsetHeight);
   // Âncora no fim do percurso: links e endereço #tablet-industrial param na tela acesa.
   anchor.style.top = range + 76 + 'px';
