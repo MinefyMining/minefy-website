@@ -146,7 +146,7 @@ canvas.addEventListener('pointermove',e=>{
 });
 canvas.addEventListener('lostpointercapture',()=>{drag=null});
 canvas.addEventListener('keydown',e=>{
- if(e.key==='Home'){focusChapter(chapter);return}
+ if(e.key==='Home'){e.preventDefault();focusChapter(chapter);return}
  const move={ArrowLeft:[12,0],ArrowRight:[-12,0],ArrowDown:[0,-9],ArrowUp:[0,9]}[e.key];
  if(move){e.preventDefault();manual();pose[0]+=move[0];pose[1]=clamp(pose[1]+move[1],-72,72);paint()}
 });

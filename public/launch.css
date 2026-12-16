@@ -92,7 +92,8 @@
 @media (prefers-reduced-motion:reduce){.launch-view .launch-installation{transition:none}}
 
 /* Vertical: a instalação fica entre o título e o texto, sem cobrir a chamada. */
-@media not all and (min-aspect-ratio:6/5),(max-width:749px) and (orientation:portrait){
+/* Vertical = proporção abaixo de 6/5 com altura útil para a cabine; o resto (inclusive telas muito baixas) é paisagem, complemento exato. */
+@media (aspect-ratio < 6/5) and (height > 420px){
  .launch-copy{top:auto;bottom:calc(var(--launch-bar,85px) + 16px);transform:none;width:calc(100% - var(--gutter)*2);max-width:none}
  .launch-copy h2{font-size:min(7.3svh,11.2vw);line-height:1}
  .launch-copy h2 br{display:none}
@@ -116,7 +117,7 @@
  .launch-play{top:90px;right:calc(var(--gutter) + 56px + 64px)}
  .launch-note{font-size:9px}
 }
-@media (max-height:620px) and (min-aspect-ratio:6/5){
+@media (max-height:620px) and (aspect-ratio >= 6/5),(max-height:420px){
  .launch-functions{display:none}
  .launch-note{margin-top:10px}
  .launch-copy h2{font-size:min(11svh,6.6vw)}
@@ -134,7 +135,7 @@
  .hero.launch.is-live .hero-copy .button{margin-top:14px;padding:12px 16px}
 }
 /* Telas baixas e largas (celular deitado): a chamada final ao lado da cabine. */
-@media (max-height:540px) and (min-aspect-ratio:6/5){
+@media (max-height:540px) and (aspect-ratio >= 6/5),(max-height:420px){
  .launch-copy{top:calc(50% + 36px);max-width:46%}
  .launch-over{font-size:9px}
  .launch-copy h2{margin-top:10px}
@@ -163,12 +164,20 @@
  .hero.launch.is-live .hero-copy .button{margin-top:20px}
  .hero.launch.is-live .hero-bottom{height:84px}
 }
-/* Altura muito baixa (568 × 320, 383 × 320): só título e botão no hero, sem o medidor. */
-@media (max-height:400px){
+/* Altura muito baixa (568 × 320, 383 × 320, 320 × 401): só título e botão no hero, sem medidor nem reprodução. */
+@media (max-height:420px){
+ .launch-copy{max-width:max(46%,180px)}
+ .launch-note{letter-spacing:0;margin-top:6px}
  .hero.launch.is-live .hero-overline,.hero.launch.is-live .hero-copy p{display:none}
  .hero.launch.is-live .hero-copy{top:84px}
  .hero.launch.is-live h1{font-size:min(13svh,8vw)}
  .hero.launch.is-live .launch-meter,.hero.launch.is-live .launch-play{display:none}
 }
 /* Pouco espaço mesmo com o título reduzido (ajustado por launch.js): recolhe o secundário, preserva ações e aviso. */
-.hero.launch.is-tight .hero-copy p,.hero.launch.is-tight .launch-functions,.hero.launch.is-tighter .launch-copy>p{display:none}
+.hero.launch.is-tight .hero-copy p,.hero.launch.is-tight .launch-functions,.hero.launch.is-tighter .launch-copy>p,.hero.launch.is-tightest .launch-over{display:none}
+/* Sem espaço para controles sobre a cabine: reprodução e medidor saem (a rolagem faz o mesmo percurso). */
+.hero.launch.is-live.is-tight .launch-play,.hero.launch.is-live.is-tight .launch-meter{display:none}
+/* O aviso de homologação não fica sob o controle global de movimento (canto inferior direito). */
+@media (max-width:700px){.launch-note{padding-right:52px}}
+.launch-expand.is-icon{padding:10px}
+.launch-expand.is-icon span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

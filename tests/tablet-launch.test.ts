@@ -124,8 +124,9 @@ describe("abertura — comportamento (MIN-783, revisão Codex de 6b5d526)", () =
   it("composição vertical e paisagem são mutuamente exclusivas, no CSS e no JS", () => {
     const css = read(PUBLIC, "launch.css"), js = read(PUBLIC, "launch.js");
     // Vertical é exatamente o complemento da paisagem (sem lacuna entre 1,199 e 1,2).
-    expect(css).toContain("@media not all and (min-aspect-ratio:6/5),(max-width:749px) and (orientation:portrait)");
-    expect(js).toContain("matchMedia('not all and (min-aspect-ratio: 6/5), (max-width: 749px) and (orientation: portrait)')");
+    expect(css).toContain("@media (aspect-ratio < 6/5) and (height > 420px){");
+    expect(js).toContain("matchMedia('(aspect-ratio < 6/5) and (height > 420px)')");
+    expect(css).toContain("@media (max-height:540px) and (aspect-ratio >= 6/5),(max-height:420px){");
     // A altura mínima de 560 px cai em qualquer proporção quando a tela é baixa.
     expect(css).toMatch(/@media \(max-height:540px\)\{\n \.hero\.launch\.is-live \.launch-stage\{min-height:0\}/);
     expect(css).not.toMatch(/max-aspect-ratio:\s*6\/5/);

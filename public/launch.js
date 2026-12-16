@@ -45,7 +45,7 @@ function init() {
  const tools = panorama ? qa('.launch-tools button', panorama) : [];
  const viewer = q('.launch-viewer'), frameBox = viewer && q('.launch-frame', viewer);
  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
- const vertical = matchMedia('not all and (min-aspect-ratio: 6/5), (max-width: 749px) and (orientation: portrait)');
+ const vertical = matchMedia('(aspect-ratio < 6/5) and (height > 420px)');
  const off = new AbortController(), signal = off.signal;
  let paused = document.body.classList.contains('motion-paused');
  const snap = () => reduced.matches || paused;
@@ -93,7 +93,18 @@ function init() {
   y0 = tall ? (gapTop + gapBottom - w1 / a) * .5 : top - w0 / a * .5;
   y1 = tall ? y0 : top - w1 / a * .5;
   expand.style.top = Math.min(y1 + endH * .971, h - tail - 5) + 'px';
-  expand.style.right = (tall ? Math.max(18, x1 + w1 * .032) : Math.max(w * .053, w - x1 - w1 + w1 * .034)) + 'px';
+  // Vertical: botão no canto esquerdo da cabine, longe do tablet (à direita na foto).
+  expand.style.left = tall ? Math.max(18, x1 + w1 * .032) + 'px' : '';
+  expand.style.right = tall ? 'auto' : Math.max(w * .053, w - x1 - w1 + w1 * .034) + 'px';
+  // Paisagem estreita: o botão de ampliar não pode encostar na chamada.
+  // Primeiro o botão vira só o ícone (o texto segue como nome acessível); se ainda encostar, sobe.
+  expand.classList.remove('is-icon');
+  if (!tall) {
+   const right = parseFloat(expand.style.right), c = copy.getBoundingClientRect();
+   const clash = () => w - right - expand.offsetWidth < c.right + 8;
+   if (clash()) expand.classList.add('is-icon');
+   if (clash()) expand.style.top = Math.max(head + 8, y1 + 8) + expand.offsetHeight + 'px';
+  }
  }
 
  // Câmera externa: aproxima até o vidro mantendo a cabine no centro óptico.
@@ -190,9 +201,9 @@ function init() {
  // Ajuste pela altura útil, em qualquer proporção: título e ações cabem entre o cabeçalho e a barra
  // inferior. Reduz o título aos poucos; se ainda faltar espaço, recolhe o que é secundário (.is-tight).
  const heroCopy = q('.hero-copy', hero), heroTitle = heroCopy && q('h1', heroCopy), heroCta = heroCopy && q('.button', heroCopy);
- const copyTitle = q('h2', copy), note = q('.launch-note', copy) || copy;
+ const copyTitle = q('h2', copy), note = q('.launch-note', copy) || copy, CAB_MIN = 120;
  function fit() {
-  hero.classList.remove('is-tight', 'is-tighter');
+  hero.classList.remove('is-tight', 'is-tighter', 'is-tightest');
   [heroTitle, copyTitle].forEach(el => el && (el.style.fontSize = ''));
   const moved = [...opening, copy].map(el => [el, el.style.translate]);
   moved.forEach(([el]) => { el.style.translate = '0 0'; });
@@ -202,13 +213,15 @@ function init() {
   const floor = Math.min(shown ? bottom.getBoundingClientRect().top : s.bottom, s.top + innerHeight) - 10;
   const checks = [];
   if (heroTitle && heroCta) checks.push([heroTitle, () => heroCta.getBoundingClientRect().bottom - floor]);
-  if (copyTitle) checks.push([copyTitle, () => Math.max(note.getBoundingClientRect().bottom - floor, s.top + head - copy.getBoundingClientRect().top)]);
+  // Na composição vertical a cabine (com o botão de ampliar) fica acima da chamada: reserva ao menos CAB_MIN px para ela.
+  const room = vertical.matches ? CAB_MIN + 8 : 0;
+  if (copyTitle) checks.push([copyTitle, () => Math.max(note.getBoundingClientRect().bottom - floor, s.top + head + room - copy.getBoundingClientRect().top)]);
   const shrink = ([title, over]) => {
    let size = parseFloat(getComputedStyle(title).fontSize);
    for (let i = 0; i < 9 && over() > 0 && size > 28; i++) { size = Math.max(28, size * .9); title.style.fontSize = size.toFixed(1) + 'px'; }
   };
   checks.forEach(shrink);
-  for (const level of ['is-tight', 'is-tighter'])
+  for (const level of ['is-tight', 'is-tighter', 'is-tightest'])
    if (checks.some(([, over]) => over() > 0)) { hero.classList.add(level); checks.forEach(shrink); }
   moved.forEach(([el, value]) => { el.style.translate = value; });
  }
