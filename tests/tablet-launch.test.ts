@@ -68,9 +68,15 @@ describe("home — abertura de lançamento", () => {
 describe("abertura — comportamento (MIN-783, revisão Codex de 6b5d526)", () => {
   it("a reprodução automática para em qualquer comando de rolagem", async () => {
     const { interrupts, drifted } = await import("../public/launch-rules.js");
-    // Roda e toque param sempre, inclusive sobre o botão de reprodução.
+    // Roda e arraste param sempre, inclusive sobre o botão de reprodução.
     expect(interrupts("wheel", undefined, true)).toBe(true);
-    expect(interrupts("touchstart", undefined, true)).toBe(true);
+    expect(interrupts("touchmove", undefined, true)).toBe(true);
+    expect(interrupts("touchstart", undefined, false)).toBe(true);
+    // Toque simples em "Pausar": o gesto inteiro não interrompe antes do click, que alterna uma vez só.
+    let playing = true;
+    for (const type of ["pointerdown", "touchstart", "touchend"]) if (interrupts(type, undefined, true)) playing = false;
+    playing = !playing; // click no botão alterna
+    expect(playing).toBe(false);
     // Teclas de rolagem param mesmo com o foco no botão.
     for (const key of ["PageDown", "PageUp", "End", "Home", "ArrowDown", "ArrowUp", "Tab"]) {
       expect(interrupts("keydown", key, true)).toBe(true);

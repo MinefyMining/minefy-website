@@ -90,10 +90,12 @@ function Ports({ data, active, onSelect, size }: { data: IndustrialShowcase; act
               className={`absolute left-1/2 top-1/2 h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full transition-all ${on ? "bg-[#EDC34B] shadow-[0_0_0_4px_#131210f2,0_0_0_5.5px_#F5CD5B,0_0_0_11px_#D4AF372D]" : "bg-[#F2EDE4] shadow-[0_0_0_4px_#121211e6,0_0_0_5px_#ffffff88] group-hover/port:bg-[#EDC34B]"}`}
             />
             <span
-              className="absolute whitespace-nowrap px-2 py-1.5 text-xs font-bold md:text-sm"
+              className="absolute w-max whitespace-nowrap px-1 py-1.5 text-center text-[11px] font-bold leading-tight sm:px-2 sm:text-xs md:text-sm"
               style={{ left: `calc(50% + ${dx}px)`, top: `calc(50% + ${dy}px)`, transform: "translateX(-50%)" }}
             >
-              {port.label}
+              {/* Celular estreito: "Porta / A" em duas linhas, para os rótulos vizinhos não se encostarem. */}
+              <span className="whitespace-pre-line sm:hidden">{port.label.replace(/ (?=\S+$)/, "\n")}</span>
+              <span className="hidden sm:inline">{port.label}</span>
             </span>
           </button>
         );
@@ -210,9 +212,9 @@ export function TabletIndustrialShowcase({ data, locale }: { data: IndustrialSho
               <div key={d.label} className="border-t border-white/10 pt-3">
                 <dt className="sr-only">{d.label}</dt>
                 <dd>
-                  <strong className="block text-2xl font-semibold text-[#F2F0E8] md:text-3xl">
+                  <strong className="block text-xl font-semibold text-[#F2F0E8] sm:text-2xl md:text-3xl">
                     {d.value}
-                    {d.unit && <small className="ml-1 text-xs font-medium text-[#A9A79B]">{d.unit}</small>}
+                    {d.unit && <small className="block text-xs font-medium text-[#A9A79B] sm:ml-1 sm:inline">{d.unit}</small>}
                   </strong>
                   <span className="mt-1 block text-xs leading-snug text-[#A9A79B]" aria-hidden="true">{d.label}</span>
                 </dd>

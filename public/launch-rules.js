@@ -1,10 +1,11 @@
 // Regras puras da abertura do tablet, sem DOM: usadas por launch.js e testadas em tests/tablet-launch.test.ts.
 
-// A reprodução automática para em qualquer comando de rolagem do visitante: roda, toque, tecla ou clique fora.
-// Ficam de fora só o clique no próprio botão e Enter/Espaço com o foco nele, que alternam pelo evento click.
+// A reprodução automática para em qualquer comando de rolagem do visitante: roda, arraste, tecla ou toque fora.
+// Ficam de fora o toque/clique no próprio botão e Enter/Espaço com o foco nele: o gesto inteiro
+// (pointerdown → touchstart → touchend → click) alterna só uma vez, pelo evento click.
 export function interrupts(type, key, onButton) {
- if (type === 'wheel' || type === 'touchstart') return true;
- if (type === 'pointerdown') return !onButton;
+ if (type === 'wheel' || type === 'touchmove') return true;
+ if (type === 'pointerdown' || type === 'touchstart') return !onButton;
  if (type === 'keydown') return !(onButton && (key === 'Enter' || key === ' ' || key === 'Spacebar'));
  return false;
 }

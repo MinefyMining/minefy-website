@@ -184,7 +184,7 @@ function init() {
   load(); playing = true; expected = scrollY; tock = performance.now() - (at > .94 ? 0 : at * 9300); syncPlay(); request();
  }
  play.addEventListener('click', start, {signal});
- for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown'])
+ for (const type of ['wheel', 'touchstart', 'touchmove', 'pointerdown', 'keydown'])
   addEventListener(type, e => { if (playing && interrupts(e.type, e.key, play.contains(e.target))) stop(); }, {passive: true, signal});
 
  function resize() {

@@ -144,9 +144,25 @@
 }
 /* Celular em pé e baixo (320 × 568 a 375 × 667): o título e o botão do hero cabem acima da barra inferior nos 4 idiomas. */
 @media (max-width:700px) and (max-height:760px) and (orientation:portrait){
- .hero.launch.is-live .hero-overline{top:96px}
- .hero.launch.is-live .hero-copy{top:116px}
- .hero.launch.is-live h1{font-size:clamp(44px,min(15vw,8.4svh),113px)}
+ .hero.launch.is-live .hero-overline{top:138px}
+ .hero.launch.is-live .hero-copy{top:158px}
+ .hero.launch.is-live h1{font-size:clamp(42px,min(15vw,8svh),113px)}
  .hero.launch.is-live .hero-copy p{margin-top:14px}
  .hero.launch.is-live .hero-copy .button{margin-top:16px}
+ .launch-functions{display:none}
+}
+/* Telas largas e baixas (800 × 600, 1366 × 640, 1280 × 720): o hero se dimensiona pela altura e o botão fica acima da barra inferior. */
+@media (min-aspect-ratio:6/5) and (min-height:541px) and (max-height:820px){
+ .hero.launch.is-live .hero-overline{top:clamp(100px,17svh,145px)}
+ .hero.launch.is-live .hero-copy{top:clamp(124px,21svh,230px)}
+ .hero.launch.is-live h1{font-size:min(8vw,12svh)}
+ .hero.launch.is-live .hero-copy p{margin-top:16px}
+ .hero.launch.is-live .hero-copy .button{margin-top:20px}
+ .hero.launch.is-live .hero-bottom{height:84px}
+}
+/* Celular deitado bem baixo (568 × 320): só título e botão. */
+@media (max-height:400px) and (min-aspect-ratio:6/5){
+ .hero.launch.is-live .hero-overline,.hero.launch.is-live .hero-copy p{display:none}
+ .hero.launch.is-live .hero-copy{top:84px}
+ .hero.launch.is-live h1{font-size:min(13svh,8vw)}
 }

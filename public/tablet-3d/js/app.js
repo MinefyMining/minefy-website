@@ -125,7 +125,7 @@ function setView(id){
  if(id==='open'&&chapter!==0)focusChapter(0);
  custom=id;viewState();
  if(!model){poster.src=midia(backs[id]);poster.alt=U.viewAlt[id];return}
- canvas.setAttribute('aria-label',id==='open'?ch[0].alt:U.viewAlt[id]);
+ canvas.setAttribute('aria-label',(id==='open'?ch[0].alt:U.viewAlt[id])+U.keys);
  fly(camera[id]);
 }
 function setFull(on){
