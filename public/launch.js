@@ -4,6 +4,7 @@
 // enquadramento calibrado do pacote), entra pelo para-brisa e revela o tablet
 // do ponto de vista do motorista. Sem WebGL, sem travar a rolagem.
 import {loadI18n} from './home-i18n.js';
+import {interrupts, drifted, viewerSrc} from './launch-rules.js?v=20261216-tablet';
 const {t, tRaw} = await loadI18n();
 
 const W = 1672, H = 941, CW = 1536, CH = 1024;
@@ -139,7 +140,7 @@ function init() {
   if (hiddenOpening !== gone) { hiddenOpening = gone; opening.forEach(el => { el.style.visibility = gone ? 'hidden' : ''; }); }
   copy.style.opacity = appear.toFixed(3); copy.style.translate = `0 ${(27 * (1 - appear)).toFixed(1)}px`;
   const reveal = t > .87;
-  if (revealed !== reveal) { revealed = reveal; copy.inert = !reveal; copy.setAttribute('aria-hidden', String(!reveal)); }
+  if (revealed !== reveal) { revealed = reveal; copy.inert = !reveal; copy.setAttribute('aria-hidden', String(!reveal)); driver.setAttribute('aria-hidden', String(!reveal)); }
   step.textContent = t < .30 ? '01' : t < .65 ? '02' : '03';
   bar.style.transform = `scaleX(${(.024 + t * .976).toFixed(4)})`;
   if (cue) {
@@ -150,15 +151,17 @@ function init() {
   if (bottom) bottom.style.opacity = (1 - .55 * peak).toFixed(3);
  }
 
- let at = 0, raf = 0, previous = 0, playing = false, tock = 0;
+ let at = 0, raf = 0, previous = 0, playing = false, tock = 0, expected = 0;
  const heroTop = () => hero.getBoundingClientRect().top + scrollY;
  const goal = () => sat(-hero.getBoundingClientRect().top / range);
  function frame(time) {
   raf = 0;
   const dt = Math.min(92, Math.max(5, time - previous)); previous = time;
+  if (playing && drifted(expected, scrollY)) stop();
   if (playing) {
    const p = sat((time - tock) / 9300);
-   scrollTo({top: Math.round(heroTop() + p * range), behavior: 'instant'}); at = p;
+   expected = Math.round(heroTop() + p * range);
+   scrollTo({top: expected, behavior: 'instant'}); at = p; expected = scrollY;
    if (p >= 1) stop();
   }
   const g = goal();
@@ -178,11 +181,11 @@ function init() {
  function start() {
   if (playing) { stop(); return; }
   if (snap()) return;
-  load(); playing = true; tock = performance.now() - (at > .94 ? 0 : at * 9300); syncPlay(); request();
+  load(); playing = true; expected = scrollY; tock = performance.now() - (at > .94 ? 0 : at * 9300); syncPlay(); request();
  }
  play.addEventListener('click', start, {signal});
  for (const type of ['wheel', 'touchstart', 'pointerdown', 'keydown'])
-  addEventListener(type, e => { if (playing && !play.contains(e.target)) stop(); }, {passive: true, signal});
+  addEventListener(type, e => { if (playing && interrupts(e.type, e.key, play.contains(e.target))) stop(); }, {passive: true, signal});
 
  function resize() {
   measure(); sizeCab();
@@ -193,7 +196,10 @@ function init() {
   anchor.style.scrollMarginTop = 76 - padding + 'px';
   last = -1; request();
  }
- function motion() { hero.classList.toggle('is-snap', snap()); if (snap()) stop(); syncPlay(); last = -1; }
+ function motion() {
+  hero.classList.toggle('is-snap', snap()); if (snap()) stop(); syncPlay(); last = -1;
+  frameBox?.querySelector('iframe')?.contentWindow?.postMessage({type: 'minefy-motion', still: snap()}, location.origin);
+ }
  addEventListener('scroll', request, {passive: true, signal});
  addEventListener('resize', resize, {signal});
  addEventListener('minefy-motion', e => { paused = !!e.detail?.paused; motion(); request(); }, {signal});
@@ -214,7 +220,7 @@ function init() {
  if (panorama) {
   expand.addEventListener('click', () => {
    load();
-   const scene = install.cloneNode(true); scene.removeAttribute('role'); scene.removeAttribute('aria-label');
+   const scene = install.cloneNode(true);
    view.replaceChildren(scene); open(panorama); focusArea(0);
   }, {signal});
   tools.forEach((b, i) => b.addEventListener('click', () => focusArea(i), {signal}));
@@ -228,8 +234,9 @@ function init() {
    requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => {
     if (!viewer.open || frameBox.querySelector('iframe')) return;
     const frame = document.createElement('iframe');
-    frame.src = frameBox.dataset.src; frame.title = frameBox.dataset.title || '';
+    frame.src = viewerSrc(frameBox.dataset.src, snap()); frame.title = frameBox.dataset.title || '';
     frame.setAttribute('allow', 'fullscreen');
+    frame.addEventListener('load', () => frameBox.querySelector('p')?.remove(), {once: true});
     frameBox.append(frame);
    }, 100)));
   }, {signal});

@@ -27,7 +27,7 @@ export default {
  chapters:[
   {short:'Visión general',title:'Tableta industrial',eyebrow:'Tecnología embarcada',
    text:'La tableta reúne en la cabina la posición de la máquina, los datos de la red CAN y el video de cámaras compatibles.',
-   facts:[['Pantalla IPS','1.200 nits'],['Posicionamiento','GNSS + RTK por red'],['Integración','2 × CAN · 4 × AHD']],
+   facts:[['Pantalla IPS','1.200 nits'],['Posicionamiento','GNSS · RTK por red opcional'],['Integración','2 × CAN · 4 × AHD']],
    alt:'Vista explosionada con protector, pantalla, estructura, placas electrónicas y carcasa posterior.',
    pins:['Pantalla IPS','Placa principal','Interfaces']},
   {short:'Pantalla',title:'Legible bajo el sol',eyebrow:'Pantalla y protección',

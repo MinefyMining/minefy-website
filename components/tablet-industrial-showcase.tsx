@@ -123,6 +123,7 @@ export function TabletIndustrialShowcase({ data, locale }: { data: IndustrialSho
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [zoomSize, setZoomSize] = useState({ w: 0, h: 0 });
   const [frame, setFrame] = useState(false);
+  const [loaded, setLoaded] = useState(false);
   const backRef = useRef<HTMLDivElement>(null);
   const zoomBoxRef = useRef<HTMLDivElement>(null);
   const zoomRef = useRef<HTMLDialogElement>(null);
@@ -153,7 +154,9 @@ export function TabletIndustrialShowcase({ data, locale }: { data: IndustrialSho
 
   const openViewer = useCallback(() => {
     viewerRef.current?.showModal();
-    requestAnimationFrame(() => requestAnimationFrame(() => setFrame(true)));
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (viewerRef.current?.open) setFrame(true);
+    }));
   }, []);
   const backdropClose = (e: React.MouseEvent<HTMLDialogElement>) => {
     if (e.target !== e.currentTarget) return;
@@ -280,9 +283,9 @@ export function TabletIndustrialShowcase({ data, locale }: { data: IndustrialSho
           <h4 className="text-xs font-bold uppercase tracking-[0.16em] text-[#BDBBAF]">{data.specsTitle}</h4>
           <dl className="mt-4 grid gap-x-10 md:grid-cols-2">
             {data.specs.map(([label, value]) => (
-              <div key={label} className="flex gap-6 border-t border-white/10 py-4">
-                <dt className="w-28 shrink-0 text-xs font-bold uppercase tracking-[0.1em] text-[#D4AF37]">{label}</dt>
-                <dd className="text-sm leading-relaxed text-[#D4D2C7]">{value}</dd>
+              <div key={label} className="flex flex-col gap-1.5 border-t border-white/10 py-4 sm:flex-row sm:gap-6">
+                <dt className="text-xs font-bold uppercase tracking-[0.1em] text-[#D4AF37] [overflow-wrap:anywhere] sm:w-40 sm:shrink-0">{label}</dt>
+                <dd className="min-w-0 text-sm leading-relaxed text-[#D4D2C7] [overflow-wrap:anywhere]">{value}</dd>
               </div>
             ))}
           </dl>
@@ -310,7 +313,7 @@ export function TabletIndustrialShowcase({ data, locale }: { data: IndustrialSho
       </dialog>
 
       {/* Vista 3D */}
-      <dialog ref={viewerRef} onClick={backdropClose} onClose={() => setFrame(false)} aria-label={data.viewerTitle} className="m-auto h-[min(94svh,940px)] w-[min(97vw,1500px)] max-w-none flex-col rounded-2xl border border-white/15 bg-[#0D0D0C] p-0 text-[#F2F0E8] open:flex backdrop:bg-black/85 backdrop:backdrop-blur-sm">
+      <dialog ref={viewerRef} onClick={backdropClose} onClose={() => { setFrame(false); setLoaded(false); }} aria-label={data.viewerTitle} className="m-auto h-[min(94svh,940px)] w-[min(97vw,1500px)] max-w-none flex-col rounded-2xl border border-white/15 bg-[#0D0D0C] p-0 text-[#F2F0E8] open:flex backdrop:bg-black/85 backdrop:backdrop-blur-sm">
         <div className="flex items-center justify-between border-b border-white/10 px-5 py-3.5 text-xs font-bold uppercase tracking-[0.12em]">
           <span>{data.viewerTitle}</span>
           <button type="button" onClick={() => viewerRef.current?.close()} className="inline-flex items-center gap-2 rounded-sm border border-white/25 px-3 py-2 hover:border-[#D4AF37] hover:text-[#D4AF37]">
@@ -318,8 +321,8 @@ export function TabletIndustrialShowcase({ data, locale }: { data: IndustrialSho
           </button>
         </div>
         <div className="relative min-h-0 flex-1 bg-[#0A0A09]">
-          <p className="absolute inset-0 grid place-items-center text-xs uppercase tracking-[0.12em] text-[#A9A89B]">{data.viewerLoading}</p>
-          {frame && <iframe src={`/tablet-3d/index.html?lang=${locale}`} title={data.viewerFrame} allow="fullscreen" className="absolute inset-0 h-full w-full border-0" />}
+          {!loaded && <p className="absolute inset-0 grid place-items-center text-xs uppercase tracking-[0.12em] text-[#A9A89B]">{data.viewerLoading}</p>}
+          {frame && <iframe src={`/tablet-3d/index.html?lang=${locale}`} title={data.viewerFrame} allow="fullscreen" onLoad={() => setLoaded(true)} className="absolute inset-0 h-full w-full border-0" />}
         </div>
       </dialog>
     </div>

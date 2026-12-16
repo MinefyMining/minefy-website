@@ -4,6 +4,7 @@
 // Idioma: ?lang=pt-BR|en|es|zh-CN. Sem WebGL, a vista estática mantém todos os textos.
 import {icon} from './icones.js';
 import {chapters as shape,gallery as photos,rearPins} from './dados.js';
+import {stillFrom,motionMessage} from './calma.js';
 
 const LANGS=['pt-BR','en','es','zh-CN'];
 const asked=new URLSearchParams(location.search).get('lang');
@@ -24,6 +25,12 @@ all('[data-title]').forEach(el=>{el.title=U[el.dataset.title]});
 $('noscript').textContent=U.noscript;
 const stage=$('.viewer'),canvas=$('#product'),poster=$('#poster'),notes=$('#notes'),slider=$('#split'),main=$('main'),dlg=$('#details');
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+// Parado quando o sistema pede menos movimento ou a página que abriu a vista está pausada.
+let still=stillFrom(location.search);
+const calm=()=>reduced.matches||still;
+const markStill=()=>document.documentElement.classList.toggle('still',calm());
+markStill();reduced.addEventListener('change',markStill);
+addEventListener('message',e=>{const s=motionMessage(e,location.origin);if(s!==null){still=s;markStill()}});
 const lerp=(a,b,k)=>a+(b-a)*k, clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
 let chapter=0,model,pose=[-20,12,0,0],raf,drag,picture=0,custom=null,started=false,inMotion=false,views=null;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -85,7 +92,7 @@ function fly(target,duration=870){
  end[0]=init[0]+(((end[0]-init[0])%360+540)%360-180);
  inMotion=true;notes.classList.add('moving');
  const tick=t=>{
-  const u=reduced.matches||!duration?1:clamp((t-start)/duration,0,1);
+  const u=calm()||!duration?1:clamp((t-start)/duration,0,1);
   const k=u*u*u*(10+u*(-15+6*u));
   pose=init.map((x,i)=>lerp(x,end[i],k));paint();
   if(u<1)raf=requestAnimationFrame(tick);
@@ -99,16 +106,16 @@ function focusChapter(id,scroll=false){
  $('#field').textContent=c.eyebrow;$('h1').textContent=c.title;$('#lead').textContent=c.text;$('#facts').innerHTML=table(c.facts);
  $('#counter').innerHTML='<b>'+num(chapter+1)+'</b> / '+num(ch.length);
  $('#next span').textContent=tx.next[n];
- $('#next').setAttribute('aria-label',U.nextPrefix+ch[n].short);
+ $('#next').setAttribute('aria-label',U.nextPrefix+tx.next[n]);
  $('#related').hidden=!c.extra;
  if(c.extra)$('#related').innerHTML=esc(U.see+tx.related[c.extra])+icon('open');
  buttons.forEach((el,i)=>el.setAttribute('aria-current',String(i===chapter)));
  if(scroll&&sections.scrollWidth>sections.clientWidth){
   const item=buttons[chapter];
-  sections.scrollTo({left:item.offsetLeft-sections.offsetLeft-(sections.clientWidth-item.offsetWidth)/2,behavior:reduced.matches?'instant':'smooth'});
+  sections.scrollTo({left:item.offsetLeft-sections.offsetLeft-(sections.clientWidth-item.offsetWidth)/2,behavior:calm()?'instant':'smooth'});
  }
- if(scroll&&matchMedia('(max-width:900px)').matches&&stage.getBoundingClientRect().top<0&&!main.classList.contains('full'))$('.tools').scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
- if(scroll&&!reduced.matches)$('#copy').animate([{opacity:.36,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:300});
+ if(scroll&&matchMedia('(max-width:900px)').matches&&stage.getBoundingClientRect().top<0&&!main.classList.contains('full'))$('.tools').scrollIntoView({block:'start',behavior:calm()?'instant':'smooth'});
+ if(scroll&&!calm())$('#copy').animate([{opacity:.36,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:300});
  canvas.setAttribute('aria-label',c.alt+U.keys);
  if(!model){poster.alt=c.alt;poster.src=midia(c.img)}
  viewState();fly((views||VIEWS)[chapter]);
@@ -203,7 +210,7 @@ focusChapter(0);started=false;
   if(new URLSearchParams(location.search).has('static')||!probe.getContext('webgl2')){fallback();return}
   const {cena,views:v}=await import('./cena.js');views=v;
   model=await cena(canvas,{marca:'midia/marca.png',tela:'midia/visor.webp'});canvas.hidden=false;
-  if(started||reduced.matches)pose=[...(camera[custom]||views[chapter])];
+  if(started||calm())pose=[...(camera[custom]||views[chapter])];
   resize();poster.hidden=true;
   new ResizeObserver(resize).observe(stage);
   if(!started)fly(views[0],1960);else points();

@@ -27,7 +27,7 @@ export default {
  chapters:[
   {short:'Overview',title:'Industrial tablet',eyebrow:'Onboard technology',
    text:'The tablet brings the machine’s position, CAN network data and video from compatible cameras together in the cab.',
-   facts:[['IPS display','1,200 nits'],['Positioning','GNSS + network RTK'],['Integration','2 × CAN · 4 × AHD']],
+   facts:[['IPS display','1,200 nits'],['Positioning','GNSS · optional network RTK'],['Integration','2 × CAN · 4 × AHD']],
    alt:'Exploded view with screen protector, display, frame, circuit boards and rear housing.',
    pins:['IPS display','Main board','Interfaces']},
   {short:'Display',title:'Readable in sunlight',eyebrow:'Display and protection',

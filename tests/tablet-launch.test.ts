@@ -65,6 +65,61 @@ describe("home — abertura de lançamento", () => {
   });
 });
 
+describe("abertura — comportamento (MIN-783, revisão Codex de 6b5d526)", () => {
+  it("a reprodução automática para em qualquer comando de rolagem", async () => {
+    const { interrupts, drifted } = await import("../public/launch-rules.js");
+    // Roda e toque param sempre, inclusive sobre o botão de reprodução.
+    expect(interrupts("wheel", undefined, true)).toBe(true);
+    expect(interrupts("touchstart", undefined, true)).toBe(true);
+    // Teclas de rolagem param mesmo com o foco no botão.
+    for (const key of ["PageDown", "PageUp", "End", "Home", "ArrowDown", "ArrowUp", "Tab"]) {
+      expect(interrupts("keydown", key, true)).toBe(true);
+      expect(interrupts("keydown", key, false)).toBe(true);
+    }
+    // Enter/Espaço no botão alternam pelo click; fora dele, param.
+    expect(interrupts("keydown", "Enter", true)).toBe(false);
+    expect(interrupts("keydown", " ", true)).toBe(false);
+    expect(interrupts("keydown", " ", false)).toBe(true);
+    // Clique no botão alterna pelo click; clique fora para.
+    expect(interrupts("pointerdown", undefined, true)).toBe(false);
+    expect(interrupts("pointerdown", undefined, false)).toBe(true);
+    // Rolagem por barra ou âncora: a posição real se afastou da esperada.
+    expect(drifted(1000, 1001.5)).toBe(false);
+    expect(drifted(1000, 8700)).toBe(true);
+    expect(drifted(8700, 350)).toBe(true);
+    const js = read(PUBLIC, "launch.js");
+    expect(js).toContain("interrupts(e.type, e.key, play.contains(e.target))");
+    expect(js).toContain("drifted(expected, scrollY)");
+  });
+
+  it("a pausa da home chega à vista 3D antes e depois de abrir", async () => {
+    const { viewerSrc } = await import("../public/launch-rules.js");
+    expect(viewerSrc("/tablet-3d/index.html?lang=en", true)).toBe("/tablet-3d/index.html?lang=en&still=1");
+    expect(viewerSrc("/tablet-3d/index.html?lang=en", false)).toBe("/tablet-3d/index.html?lang=en");
+    const { stillFrom, motionMessage } = await import("../public/tablet-3d/js/calma.js");
+    expect(stillFrom("?lang=en&still=1")).toBe(true);
+    expect(stillFrom("?lang=en")).toBe(false);
+    const origin = "https://www.minefymining.com";
+    expect(motionMessage({ origin, data: { type: "minefy-motion", still: true } }, origin)).toBe(true);
+    expect(motionMessage({ origin, data: { type: "minefy-motion", still: false } }, origin)).toBe(false);
+    expect(motionMessage({ origin: "https://outro.example", data: { type: "minefy-motion", still: true } }, origin)).toBeNull();
+    expect(motionMessage({ origin, data: { type: "outra" } }, origin)).toBeNull();
+    // A vista 3D usa o mesmo predicado para o voo inicial e as transições; não sobra checagem só de prefers-reduced-motion.
+    const app = read(PUBLIC, "tablet-3d", "js", "app.js");
+    expect(app.match(/reduced\.matches/g)).toHaveLength(1);
+    expect(app).toContain("const calm=()=>reduced.matches||still;");
+    expect(app).toMatch(/if\(!started&&!calm\(\)\)fly|calm\(\)\|\|!duration/);
+    expect(read(PUBLIC, "launch.js")).toContain("viewerSrc(frameBox.dataset.src, snap())");
+    expect(read(PUBLIC, "launch.css")).toContain(".motion-paused .launch-view .launch-installation{transition:none}");
+  });
+
+  it("a instalação revelada fica acessível, inclusive ampliada", () => {
+    const js = read(PUBLIC, "launch.js");
+    expect(js).toContain("driver.setAttribute('aria-hidden', String(!reveal))");
+    expect(js).not.toMatch(/removeAttribute\('(role|aria-label)'\)/);
+  });
+});
+
 describe("catálogo — tablet industrial", () => {
   it.each(LOCALES)("%s: três linhas com chave estável e vitrine completa", (locale) => {
     const msg = JSON.parse(read(ROOT, "messages", `${locale}.json`));

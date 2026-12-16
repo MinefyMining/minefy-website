@@ -102,7 +102,7 @@ h2{font-size:clamp(22px,2vw,35px);letter-spacing:-.04em}
 #body .photo{position:relative;display:flex;align-items:center;justify-content:center;min-height:150px}
 .photo img{width:100%;height:min(43svh,485px);object-fit:contain}
 .photo .switch{position:absolute;top:calc(50% - 21px);background:#141517c7;left:0}
-.photo .switch:last-child{right:0}
+.photo .switch:last-child{right:0;left:auto}
 .thumbs{position:relative}
 .thumbs{display:flex;gap:10px;margin-top:20px;overflow:auto;padding:5px}
 .thumbs button{flex:1;min-width:72px;height:66px;border-radius:6px;border:1px solid var(--line);background:#25262a;padding:4px}
@@ -184,3 +184,4 @@ body:has(main.full){overflow:hidden}
 /* Portal Minefy: incorporado em diálogo; sem cabeçalho de página próprio além da marca. */
 html[lang="zh-CN"]{font-family:Manrope,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif}
 html[lang="zh-CN"] h1{letter-spacing:-.02em}
+.still *{transition:none!important;animation:none!important;scroll-behavior:auto!important}

@@ -27,7 +27,7 @@ export default {
  chapters:[
   {short:'概览',title:'工业平板',eyebrow:'车载技术',
    text:'平板在驾驶室内集中呈现设备位置、CAN 网络数据以及兼容摄像头的视频画面。',
-   facts:[['IPS 屏幕','1,200 nits'],['定位','GNSS + 网络 RTK'],['集成','2 × CAN · 4 × AHD']],
+   facts:[['IPS 屏幕','1,200 nits'],['定位','GNSS · 可选网络 RTK'],['集成','2 × CAN · 4 × AHD']],
    alt:'爆炸视图，含屏幕保护层、显示屏、框架、电路板及后壳。',
    pins:['IPS 屏幕','主板','接口']},
   {short:'屏幕',title:'阳光下清晰可读',eyebrow:'屏幕与防护',
