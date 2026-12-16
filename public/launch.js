@@ -125,8 +125,8 @@ function init() {
   };
   const crowded = covers(play) || covers(q('.launch-meter', hero));
   hero.classList.toggle('is-crowded', crowded);
-  // Sem o botão de pausa à vista, o percurso automático não segue rodando.
-  if (crowded && playing) stop();
+  // Sem o botão de pausa à vista (colisão, altura até 420 px ou .is-tight), o percurso automático para.
+  if (playing && !play.getBoundingClientRect().width) stop();
  }
 
  // Câmera externa: aproxima até o vidro mantendo a cabine no centro óptico.
