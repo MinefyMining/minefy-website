@@ -107,15 +107,26 @@ function init() {
   }
   // Reprodução e medidor não cobrem a tela do tablet na cena final (projeção do LCD na foto final).
   const k = w1 / CW, xs = LCD.map(p => x1 + p[0] * k), ys = LCD.map(p => y1 + p[1] * k);
-  const lcd = {l: Math.min(...xs) - 6, r: Math.max(...xs) + 6, t: Math.min(...ys) - 6, b: Math.max(...ys) + 6};
+  lcd = {l: Math.min(...xs) - 6, r: Math.max(...xs) + 6, t: Math.min(...ys) - 6, b: Math.max(...ys) + 6};
+  crowd();
+ }
+ // Mede reprodução e medidor mesmo quando escondidos (pausa global, movimento reduzido), para a
+ // decisão valer quando voltarem; é refeita a cada redimensionamento e a cada troca de estado.
+ let lcd = null;
+ function crowd() {
+  if (!lcd) return;
   hero.classList.remove('is-crowded');
   const st = stage.getBoundingClientRect();
   const covers = el => {
-   if (!el || el.hidden || getComputedStyle(el).display === 'none') return false;
-   const r = el.getBoundingClientRect();
-   return r.left - st.left < lcd.r && r.right - st.left > lcd.l && r.top - st.top < lcd.b && r.bottom - st.top > lcd.t;
+   if (!el) return false;
+   const was = el.hidden; el.hidden = false;
+   const r = el.getBoundingClientRect(); el.hidden = was;
+   return !!r.width && r.left - st.left < lcd.r && r.right - st.left > lcd.l && r.top - st.top < lcd.b && r.bottom - st.top > lcd.t;
   };
-  if (covers(play) || covers(q('.launch-meter', hero))) hero.classList.add('is-crowded');
+  const crowded = covers(play) || covers(q('.launch-meter', hero));
+  hero.classList.toggle('is-crowded', crowded);
+  // Sem o botão de pausa à vista, o percurso automático não segue rodando.
+  if (crowded && playing) stop();
  }
 
  // Câmera externa: aproxima até o vidro mantendo a cabine no centro óptico.
@@ -198,6 +209,7 @@ function init() {
   play.querySelector('path').setAttribute('d', playing ? PAUSE_ICON : PLAY_ICON);
   const label = t(playing ? 'launch.pause' : 'launch.play');
   play.setAttribute('aria-label', label); play.title = label;
+  crowd();
  }
  function stop() { if (!playing) return; playing = false; syncPlay(); }
  function start() {
