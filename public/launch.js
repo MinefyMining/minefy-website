@@ -105,6 +105,17 @@ function init() {
    if (clash()) expand.classList.add('is-icon');
    if (clash()) expand.style.top = Math.max(head + 8, y1 + 8) + expand.offsetHeight + 'px';
   }
+  // Reprodução e medidor não cobrem a tela do tablet na cena final (projeção do LCD na foto final).
+  const k = w1 / CW, xs = LCD.map(p => x1 + p[0] * k), ys = LCD.map(p => y1 + p[1] * k);
+  const lcd = {l: Math.min(...xs) - 6, r: Math.max(...xs) + 6, t: Math.min(...ys) - 6, b: Math.max(...ys) + 6};
+  hero.classList.remove('is-crowded');
+  const st = stage.getBoundingClientRect();
+  const covers = el => {
+   if (!el || el.hidden || getComputedStyle(el).display === 'none') return false;
+   const r = el.getBoundingClientRect();
+   return r.left - st.left < lcd.r && r.right - st.left > lcd.l && r.top - st.top < lcd.b && r.bottom - st.top > lcd.t;
+  };
+  if (covers(play) || covers(q('.launch-meter', hero))) hero.classList.add('is-crowded');
  }
 
  // Câmera externa: aproxima até o vidro mantendo a cabine no centro óptico.

@@ -198,8 +198,9 @@ document.addEventListener('keydown',e=>{
  }
  if(e.target!==canvas&&e.target!==slider&&!e.altKey&&!e.metaKey&&!e.ctrlKey&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();focusChapter(chapter+(e.key==='ArrowLeft'?-1:1),true)}
 });
+let gone=false;
 function fallback(){
- stop();model=null;canvas.hidden=true;notes.hidden=true;$('.controls').hidden=true;$('#fallback').hidden=false;poster.hidden=false;focusChapter(chapter);
+ gone=true;stop();model=null;canvas.hidden=true;notes.hidden=true;$('.controls').hidden=true;$('#fallback').hidden=false;poster.hidden=false;focusChapter(chapter);
  document.documentElement.dataset.viewer='static';
 }
 canvas.addEventListener('webglcontextlost',fallback);
@@ -209,7 +210,10 @@ focusChapter(0);started=false;
   const probe=document.createElement('canvas');
   if(new URLSearchParams(location.search).has('static')||!probe.getContext('webgl2')){fallback();return}
   const {cena,views:v}=await import('./cena.js');views=v;
-  model=await cena(canvas,{marca:'midia/marca.png',tela:'midia/visor.webp'});canvas.hidden=false;
+  const ready=await cena(canvas,{marca:'midia/marca.png',tela:'midia/visor.webp'});
+  // Contexto perdido durante a inicialização: a vista estática já assumiu e não volta o canvas.
+  if(gone)return;
+  model=ready;canvas.hidden=false;
   if(started||calm())pose=[...(camera[custom]||views[chapter])];
   resize();poster.hidden=true;
   new ResizeObserver(resize).observe(stage);

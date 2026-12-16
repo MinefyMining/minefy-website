@@ -181,3 +181,4 @@
 @media (max-width:700px){.launch-note{padding-right:52px}}
 .launch-expand.is-icon{padding:10px}
 .launch-expand.is-icon span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero.launch.is-live.is-crowded .launch-play,.hero.launch.is-live.is-crowded .launch-meter{display:none}
