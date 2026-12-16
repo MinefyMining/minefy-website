@@ -13,9 +13,9 @@
   <title>{{meta.ogTitle}}</title>
   <link rel="icon" href="assets/optimized/brand-favicon.7842bdb23c.png" type="image/png" sizes="64x64">
   <link rel="preload" href="assets/optimized/barlow-semibold.6ed31c1232.woff" as="font" type="font/woff" crossorigin>
-  <link rel="preload" href="assets/optimized/hero-1672.24f77f3e97.webp" as="image" imagesrcset="assets/optimized/hero-900.83a089bf77.webp 900w, assets/optimized/hero-1672.24f77f3e97.webp 1672w" imagesizes="(max-width: 700px) 148vw, 106vw" fetchpriority="high"><link rel="stylesheet" href="style.css?v=20261011-scene"><link rel="stylesheet" href="story.css"><link rel="stylesheet" href="cinema.css?v=20261011-scene"><link rel="stylesheet" href="command.css"><link rel="stylesheet" href="brand.css?v=transparent-fast-20261010">
+  <link rel="preload" href="assets/optimized/hero-1672.24f77f3e97.webp" as="image" imagesrcset="assets/optimized/hero-900.83a089bf77.webp 900w, assets/optimized/hero-1672.24f77f3e97.webp 1672w" imagesizes="(max-width: 700px) 148vw, 106vw" fetchpriority="high"><link rel="stylesheet" href="style.css?v=20261011-scene"><link rel="stylesheet" href="story.css"><link rel="stylesheet" href="cinema.css?v=20261215-tablet"><link rel="stylesheet" href="launch.css?v=20261215-tablet"><link rel="stylesheet" href="command.css"><link rel="stylesheet" href="brand.css?v=transparent-fast-20261010">
   <link rel="modulepreload" href="enhancements.js?v=20261010-fast">
-  <script type="module" src="app.js?v=20261011-scene"></script>
+  <script type="module" src="app.js?v=20261215-tablet"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">{{a11y.skipLink}}</a>
@@ -31,13 +31,33 @@
 </header>
 <nav id="mobile-menu" class="mobile-menu" aria-label="{{header.mobileNavAria}}" hidden><a href="#jornada">{{header.nav.jornada}}</a><a href="#tecnologia">{{header.nav.tecnologia}}</a><a href="#inteligencia">{{header.nav.inteligencia}}</a><a href="#solucoes">{{header.nav.solucoes}}</a><a href="#contato">{{header.cta}} ↗</a><a class="mobile-platform" href="https://app.minefymining.com/" target="_blank" rel="noopener noreferrer" aria-label="{{header.platformAria}}">{{header.platform}} <span aria-hidden="true">↗</span></a></nav>
 <main id="main" tabindex="-1">
-<section class="hero" id="inicio" aria-label="{{hero.aria}}">
-  <div class="hero-image" role="img" aria-label="{{hero.imageAria}}"><img class="hero-photo" data-media="hero" src="assets/optimized/hero-1672.24f77f3e97.webp" srcset="assets/optimized/hero-900.83a089bf77.webp 900w, assets/optimized/hero-1672.24f77f3e97.webp 1672w" sizes="(max-width: 700px) 148vw, 106vw" width="1672" height="941" alt="" fetchpriority="high" decoding="async"></div><div class="hero-shade"></div>
+<section class="hero launch" id="inicio" aria-label="{{hero.aria}}">
+<div class="launch-stage">
+<div class="launch-camera"><div class="launch-lens">
+  <div class="hero-image" role="img" aria-label="{{hero.imageAria}}"><img class="hero-photo" data-media="hero" src="assets/optimized/hero-1672.24f77f3e97.webp" srcset="assets/optimized/hero-900.83a089bf77.webp 900w, assets/optimized/hero-1672.24f77f3e97.webp 1672w" sizes="(max-width: 700px) 148vw, 106vw" width="1672" height="941" alt="" fetchpriority="high" decoding="async"></div>
+</div></div><div class="launch-film" aria-hidden="true"></div><div class="hero-shade"></div>
   <div class="hero-overline"><span class="live-dot"></span> {{hero.overline}}</div>
   <div class="hero-copy"><h1>{{hero.title}}</h1><p>{{hero.subtitle}}</p><a class="button button-gold" href="#jornada">{{hero.cta}} <span>↘</span></a></div>
   <div class="hero-signal" aria-hidden="true"><span class="signal-ring"></span><div><span>{{story.chapters.5.tags.1}}</span><small>{{hero.signalSmall}}</small></div></div>
   <div class="hero-bottom"><a class="scroll-cue" href="#jornada"><span class="scroll-icon">↓</span><span>{{hero.scrollCue}}<br><small>{{hero.scrollCueSmall}}</small></span></a><div class="hero-location">{{hero.location}}<br><span>{{hero.locationSub}}</span></div><div class="concept-mark">{{hero.conceptMark}} <span>{{hero.conceptMarkSub}}</span></div></div>
+  <div class="launch-flash" aria-hidden="true"></div>
+  <div class="launch-driver" aria-hidden="true"><div class="launch-photo"><div class="launch-installation" role="img" aria-label="{{launch.installationAria}}"><img class="launch-cab" data-src="assets/optimized/launch-cab-1536.ad04e3d32c.webp" data-srcset="assets/optimized/launch-cab-960.587ce3a24f.webp 960w, assets/optimized/launch-cab-1536.ad04e3d32c.webp 1536w" width="1536" height="1024" alt="" decoding="async"><img class="launch-screen" data-src="assets/optimized/launch-screen-960.1973b7419b.webp" width="960" height="600" alt="" decoding="async"><img class="launch-print" data-src="assets/optimized/launch-print-400.09b3fedc1d.png" width="400" height="96" alt="" decoding="async"></div></div></div>
+  <div class="launch-copy" aria-labelledby="launch-title" role="group" aria-hidden="true" inert>
+   <div class="launch-over"><span></span>{{launch.over}}<i></i><b class="launch-badge">{{launch.badge}}</b></div>
+   <h2 id="launch-title">{{launch.title}}</h2>
+   <p>{{launch.lede}}</p>
+   <ul class="launch-functions" aria-label="{{launch.functionsAria}}"><li><a href="{{PREFIX}}/solucoes#tablet-recursos">ADAS</a></li><li><a href="{{PREFIX}}/solucoes#tablet-recursos">DMS</a></li><li><a href="{{PREFIX}}/solucoes#tablet-recursos">NFC</a></li><li><a href="{{PREFIX}}/solucoes#tablet-recursos">{{launch.can}}</a></li></ul>
+   <div class="launch-actions"><button type="button" class="launch-gold" data-launch-3d><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 10 9-5M12 12 3 7m9 5v10"/></svg>{{launch.explore3d}}</button><a class="launch-line" href="{{PREFIX}}/solucoes#tablet-industrial">{{launch.ports}} <span aria-hidden="true">↗</span></a><a class="launch-line launch-contact" href="#contato">{{launch.contact}} <span aria-hidden="true">↘</span></a></div>
+   <small class="launch-note">{{launch.note}}</small>
+  </div>
+  <button type="button" class="launch-expand" title="{{launch.expandAria}}" inert><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10V3h7M14 3h7v7m0 4v7h-7M10 21H3v-7"/></svg><span>{{launch.expand}}</span></button>
+  <div class="launch-meter" aria-hidden="true"><span class="launch-step">01</span><i><b></b></i><span>03</span></div>
+  <button type="button" class="launch-play" aria-label="{{launch.play}}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+</div>
+<span class="launch-anchor" id="tablet-industrial"></span>
 </section>
+<dialog class="launch-dialog launch-panorama" aria-labelledby="launch-panorama-title"><div class="launch-bar"><span id="launch-panorama-title">{{launch.panoramaTitle}}</span><button type="button" data-launch-close>{{launch.close}} <span aria-hidden="true">✕</span></button></div><div class="launch-view"></div><div class="launch-tools" role="group" aria-label="{{launch.toolsAria}}"><button type="button" aria-pressed="true">{{launch.tools.0}}</button><button type="button" aria-pressed="false">{{launch.tools.1}}</button><button type="button" aria-pressed="false">{{launch.tools.2}}</button><button type="button" aria-pressed="false">{{launch.tools.3}}</button></div><p class="launch-dialog-note">{{launch.note}}</p></dialog>
+<dialog class="launch-dialog launch-viewer" aria-labelledby="launch-viewer-title"><div class="launch-bar"><span id="launch-viewer-title">{{launch.viewerTitle}}</span><button type="button" data-launch-close>{{launch.close}} <span aria-hidden="true">✕</span></button></div><div class="launch-frame" data-src="/tablet-3d/index.html?lang={{LANG}}" data-title="{{launch.viewerFrame}}"><p>{{launch.viewerLoading}}</p></div></dialog>
 <div class="ticker" aria-hidden="true"><div>{{ticker.1}} <b>✳</b> {{ticker.2}} <b>✳</b> {{ticker.3}} <b>✳</b> {{ticker.4}} <b>✳</b> {{ticker.1}} <b>✳</b> {{ticker.2}} <b>✳</b> {{ticker.3}} <b>✳</b> {{ticker.4}} <b>✳</b></div></div>
 <section id="jornada" class="story-scroll" aria-labelledby="story-heading">
  <div class="story-sticky">

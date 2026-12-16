@@ -346,6 +346,7 @@
         "description": "Three tablet lines for every level of operational demand — from in-cab support to onboard vehicle computers. You choose the level of ruggedness; the configuration is tailored to the operation and confirmed in the proposal and during validation.",
         "tiers": [
           {
+            "key": "comercial",
             "name": "Commercial",
             "example": "E.g.: latest-generation tablet + rugged vehicle kit",
             "image": "/images/products/tablet-comercial.png",
@@ -358,6 +359,7 @@
             ]
           },
           {
+            "key": "semi",
             "name": "Semi-industrial",
             "example": "E.g.: latest-generation semi-industrial tablet",
             "image": "/images/products/tablet-semi.png",
@@ -370,6 +372,7 @@
             ]
           },
           {
+            "key": "industrial",
             "name": "Industrial",
             "example": "E.g.: onboard vehicle computer",
             "image": "/images/products/tablet-industrial.png",
@@ -386,6 +389,143 @@
         "metric": {
           "value": "3",
           "label": "Ruggedness levels"
+        },
+        "industrialShowcase": {
+          "badge": "New from Minefy",
+          "kicker": "Industrial line · Onboard hardware",
+          "titleLead": "Industrial",
+          "titleAccent": "tablet",
+          "lede": "The operator, the road and the machine's data on a single screen. Fixed installation in the cab, powered by the vehicle and integrated with ActiSky telemetry.",
+          "front": "Front",
+          "back": "Back",
+          "frontAlt": "Front of the Minefy industrial tablet with IPS display, gold mining artwork and IK07 protector",
+          "backAlt": "Back of the industrial tablet with power connector, port A, port B and two antenna terminals",
+          "frontData": [
+            {
+              "value": "1,200",
+              "unit": "nits",
+              "label": "Declared screen brightness"
+            },
+            {
+              "value": "IK07",
+              "unit": "",
+              "label": "Front protector"
+            },
+            {
+              "value": "NFC",
+              "unit": "",
+              "label": "Contactless reading"
+            }
+          ],
+          "portsAria": "Rear panel connectors",
+          "portsHint": "Tap a connector to see its interfaces.",
+          "ports": [
+            {
+              "key": "power",
+              "label": "Power",
+              "title": "Vehicle power",
+              "spec": "8 to 36 V DC · up to 2 A output · ACC",
+              "text": "The ignition signal (ACC) follows the vehicle's state changes, and the supercapacitor helps preserve data if power drops. External 12 V DC adapter."
+            },
+            {
+              "key": "a",
+              "label": "Port A",
+              "title": "Machine data",
+              "spec": "1 × CAN · 2 × RS-232 · 1 × RS-485 · 7 × GPIO",
+              "text": "Harness A brings together the CAN network, the serial connections and the sensors. Of the seven GPIO points, four are fixed inputs and three are software-configurable."
+            },
+            {
+              "key": "b",
+              "label": "Port B",
+              "title": "Video and network",
+              "spec": "4 × AHD · 1 × additional CAN · 1 × RJ45",
+              "text": "Harness B accepts up to four compatible AHD cameras, which are not included with the tablet, plus the second CAN channel and a 10/100 Ethernet network."
+            },
+            {
+              "key": "ant",
+              "label": "Antennas",
+              "title": "Positioning",
+              "spec": "GNSS · optional network RTK · antenna with 5 m cable",
+              "text": "The 5 m cable takes the antenna outside the cab. With the optional RTK module, accuracy depends on reception, coverage and the correction service."
+            }
+          ],
+          "zoomOpen": "Enlarge the rear panel",
+          "zoomTitle": "Rear panel",
+          "close": "Close",
+          "explore3d": "Explore in 3D",
+          "viewerTitle": "Illustrative 3D view",
+          "viewerFrame": "Industrial tablet in 3D",
+          "viewerLoading": "Loading the 3D model…",
+          "contact": "Talk to Minefy",
+          "featuresKicker": "Onboard technology",
+          "featuresTitle": "The road, the operator and the machine. On a single screen.",
+          "featuresLede": "The tablet brings together operator identification and vehicle data. With compatible cameras and software, it integrates Minefy Safety features.",
+          "features": [
+            {
+              "key": "adas",
+              "name": "ADAS",
+              "title": "Driver assistance",
+              "text": "A road-facing camera makes driver assistance possible, depending on the installation and the enabled software.",
+              "caption": "Driver assistance · illustrative scene"
+            },
+            {
+              "key": "dms",
+              "name": "DMS",
+              "title": "Operator monitoring",
+              "text": "With a compatible camera and software, operator monitoring can help identify signs of fatigue and distraction.",
+              "caption": "Illustrative cameras · configured per project"
+            },
+            {
+              "key": "nfc",
+              "name": "NFC",
+              "title": "Contactless identification",
+              "text": "A compatible card can identify the operator with a tap, depending on the registration and the onboard application.",
+              "caption": "Main board · illustrative view"
+            },
+            {
+              "key": "can",
+              "name": "CAN",
+              "title": "Vehicle network reading",
+              "text": "Two CAN channels, one on each port, allow integration with the signals available on the vehicle. The data read depends on the equipment and the configuration.",
+              "caption": "Ports A and B · rear view"
+            }
+          ],
+          "specsTitle": "Configuration shown",
+          "specs": [
+            [
+              "Memory",
+              "4 GB RAM · 64 GB storage"
+            ],
+            [
+              "Display",
+              "Multi-touch IPS · 1,280 × 800 · 1,200 nits declared · IK07 protector"
+            ],
+            [
+              "Connectivity",
+              "4G · GNSS · Wi-Fi · Bluetooth · NFC · eSIM"
+            ],
+            [
+              "Positioning",
+              "Optional network RTK module and external antenna with 5 m cable; performance depends on module, corrections, coverage and installation"
+            ],
+            [
+              "Power",
+              "8 to 36 V DC · up to 2 A output · ACC · supercapacitor · 12 V DC adapter"
+            ],
+            [
+              "Port A",
+              "2 × RS-232 · 1 × CAN · 1 × RS-485 · 7 × GPIO (4 fixed inputs and 3 configurable)"
+            ],
+            [
+              "Port B",
+              "4 AHD video inputs · 1 × additional CAN · 1 × RJ45"
+            ],
+            [
+              "Mounting",
+              "Articulated mount; the mounting base depends on the cab"
+            ]
+          ],
+          "note": "Illustrative images and scenes. Anatel homologation in progress. Cameras not included. Features and performance depend on installation, configuration and enabled software."
         }
       },
       {

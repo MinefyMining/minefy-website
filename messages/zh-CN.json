@@ -346,6 +346,7 @@
         "description": "三条平板电脑产品线，满足从驾驶室辅助应用到固定车载计算机的不同作业要求。您可选择防护等级；配置按现场需求确定，并在方案和验收验证中确认。",
         "tiers": [
           {
+            "key": "comercial",
             "name": "商用型",
             "example": "示例：新一代平板电脑 + 加固车载套件",
             "image": "/images/products/tablet-comercial.png",
@@ -358,6 +359,7 @@
             ]
           },
           {
+            "key": "semi",
             "name": "半工业型",
             "example": "示例：新一代半工业平板电脑",
             "image": "/images/products/tablet-semi.png",
@@ -370,6 +372,7 @@
             ]
           },
           {
+            "key": "industrial",
             "name": "工业型",
             "example": "示例：固定车载计算机",
             "image": "/images/products/tablet-industrial.png",
@@ -386,6 +389,143 @@
         "metric": {
           "value": "3",
           "label": "防护产品线"
+        },
+        "industrialShowcase": {
+          "badge": "Minefy 新品",
+          "kicker": "工业产品线 · 车载硬件",
+          "titleLead": "工业",
+          "titleAccent": "平板",
+          "lede": "操作员、道路与机器数据，尽在同一屏幕。固定安装于驾驶室，由车辆供电，并与 ActiSky 遥测集成。",
+          "front": "正面",
+          "back": "背面",
+          "frontAlt": "Minefy 工业平板正面：IPS 屏幕、金色矿业图案与 IK07 防护屏",
+          "backAlt": "工业平板背面：电源接口、A 口、B 口与两个天线端子",
+          "frontData": [
+            {
+              "value": "1,200",
+              "unit": "nits",
+              "label": "标称屏幕亮度"
+            },
+            {
+              "value": "IK07",
+              "unit": "",
+              "label": "正面防护"
+            },
+            {
+              "value": "NFC",
+              "unit": "",
+              "label": "近场感应读取"
+            }
+          ],
+          "portsAria": "背板接口",
+          "portsHint": "点击接口查看其功能。",
+          "ports": [
+            {
+              "key": "power",
+              "label": "电源",
+              "title": "车载供电",
+              "spec": "8–36 V DC · 最高 2 A 输出 · ACC",
+              "text": "点火信号（ACC）跟随车辆状态变化；断电时，超级电容有助于保护数据。配外置 12 V DC 适配器。"
+            },
+            {
+              "key": "a",
+              "label": "A 口",
+              "title": "机器数据",
+              "spec": "1 × CAN · 2 × RS-232 · 1 × RS-485 · 7 × GPIO",
+              "text": "A 线束汇集 CAN 网络、串口连接与传感器。七个 GPIO 中，四个为固定输入，三个可通过软件配置。"
+            },
+            {
+              "key": "b",
+              "label": "B 口",
+              "title": "视频与网络",
+              "spec": "4 × AHD · 1 × 附加 CAN · 1 × RJ45",
+              "text": "B 线束最多可接入四台兼容的 AHD 摄像头（平板不含摄像头），另有第二路 CAN 与 10/100 以太网。"
+            },
+            {
+              "key": "ant",
+              "label": "天线",
+              "title": "定位",
+              "spec": "GNSS · 可选网络 RTK · 天线配 5 m 线缆",
+              "text": "5 m 线缆可将天线引至驾驶室外。选配 RTK 模块时，精度取决于信号接收、覆盖范围与差分改正服务。"
+            }
+          ],
+          "zoomOpen": "放大查看背板",
+          "zoomTitle": "背板",
+          "close": "关闭",
+          "explore3d": "3D 探索",
+          "viewerTitle": "示意 3D 视图",
+          "viewerFrame": "3D 工业平板",
+          "viewerLoading": "正在加载 3D 模型…",
+          "contact": "联系 Minefy",
+          "featuresKicker": "车载技术",
+          "featuresTitle": "道路、操作员与机器。尽在同一屏幕。",
+          "featuresLede": "平板整合操作员身份识别与车辆数据。配合兼容的摄像头与软件，可集成 Minefy Safety 功能。",
+          "features": [
+            {
+              "key": "adas",
+              "name": "ADAS",
+              "title": "驾驶辅助",
+              "text": "朝向道路的摄像头可实现驾驶辅助，具体取决于安装方式与已启用的软件。",
+              "caption": "驾驶辅助 · 示意场景"
+            },
+            {
+              "key": "dms",
+              "name": "DMS",
+              "title": "操作员监测",
+              "text": "配合兼容的摄像头与软件，操作员监测可帮助识别疲劳与分心迹象。",
+              "caption": "示意摄像头 · 按项目配置"
+            },
+            {
+              "key": "nfc",
+              "name": "NFC",
+              "title": "近场身份识别",
+              "text": "兼容的卡片可通过近场感应识别操作员，具体取决于人员登记与车载应用。",
+              "caption": "主板 · 示意视图"
+            },
+            {
+              "key": "can",
+              "name": "CAN",
+              "title": "车辆网络读取",
+              "text": "两路 CAN，每个接口各一路，可与车辆上的可用信号集成。读取的数据取决于设备与配置。",
+              "caption": "A 口与 B 口 · 背面视图"
+            }
+          ],
+          "specsTitle": "展示配置",
+          "specs": [
+            [
+              "内存",
+              "4 GB RAM · 64 GB 存储"
+            ],
+            [
+              "屏幕",
+              "IPS 多点触控 · 1,280 × 800 · 标称 1,200 nits · IK07 防护屏"
+            ],
+            [
+              "连接",
+              "4G · GNSS · Wi-Fi · Bluetooth · NFC · eSIM"
+            ],
+            [
+              "定位",
+              "可选网络 RTK 模块与配 5 m 线缆的外置天线；性能取决于模块、差分改正、覆盖范围与安装"
+            ],
+            [
+              "电源",
+              "8–36 V DC · 最高 2 A 输出 · ACC · 超级电容 · 12 V DC 适配器"
+            ],
+            [
+              "A 口",
+              "2 × RS-232 · 1 × CAN · 1 × RS-485 · 7 × GPIO（4 个固定输入，3 个可配置）"
+            ],
+            [
+              "B 口",
+              "4 路 AHD 视频输入 · 1 × 附加 CAN · 1 × RJ45"
+            ],
+            [
+              "安装",
+              "铰接支架；固定底座视驾驶室而定"
+            ]
+          ],
+          "note": "图片与场景仅为示意。Anatel 认证进行中。不含摄像头。功能与性能取决于安装、配置及已启用的软件。"
         }
       },
       {

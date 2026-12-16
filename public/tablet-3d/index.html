@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a0b">
+<meta name="description" content="">
+<title>Tablet industrial · Minefy</title>
+<link rel="icon" href="midia/icone.png">
+<link rel="stylesheet" href="produto.css?v=20261215">
+<link rel="preload" href="midia/manrope.woff2" as="font" type="font/woff2" crossorigin>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><img src="midia/marca.png" alt="Minefy"><span data-t="division"></span></div>
+ <div class="options"><button id="gallery" data-icon="kit" data-t="gallery"></button><button id="sheet"><span data-t="sheet"></span> <i data-icon="open"></i></button></div>
+</header>
+<section class="workspace" data-aria="explore">
+ <section class="visual" data-aria="modelRegion">
+  <div class="tools">
+   <div class="toggles" role="group" data-aria="cameraGroup"><button data-view="front" data-t="front"></button><button data-view="open" aria-pressed="true" data-t="open"></button><button data-view="back" data-t="back"></button></div>
+   <div class="assist"><button id="reset" data-aria="reset" data-title="reset" data-icon="reset"></button><button id="expand" data-aria="expand" data-title="expand" data-icon="expand"></button></div>
+  </div>
+  <div class="viewer">
+    <div class="shade"></div>
+    <img src="midia/explodida.webp" id="poster" alt="">
+    <canvas id="product" tabindex="0" role="img" aria-describedby="how" hidden></canvas>
+    <div id="notes"><svg id="lines" aria-hidden="true"></svg><div id="points"></div></div>
+  </div>
+  <div class="controls">
+   <div class="spread"><button id="fold" data-aria="foldAria" data-icon="box" data-t="fold"></button><input type="range" min="0" max="100" value="100" id="split" data-aria="split"><button id="unfold" data-aria="unfoldAria" data-icon="layers" data-t="unfold"></button></div>
+   <span id="how"><i data-icon="drag"></i> <span data-t="drag"></span></span>
+  </div>
+  <p id="fallback" hidden data-t="fallback"></p>
+ </section>
+ <section id="story" data-aria="details">
+  <div id="copy" aria-live="polite" aria-atomic="true">
+   <div class="eyebrow" id="field" data-t="field"></div>
+   <h1 data-t="heading"></h1><p id="lead" data-t="lead"></p>
+   <dl id="facts"></dl><button id="related" hidden></button>
+  </div>
+  <div class="paging">
+   <button id="prev" data-aria="prev" data-icon="left"></button>
+   <span id="counter"></span>
+   <button id="next"><span></span><i data-icon="right"></i></button>
+  </div>
+ </section>
+</section>
+<nav id="sections" data-aria="sections"></nav>
+<footer><span data-t="footLeft"></span><span data-t="footRight"></span></footer>
+<noscript>JavaScript</noscript>
+</main>
+<dialog id="details" aria-labelledby="modalTitle">
+ <div class="bar"><h2 id="modalTitle"></h2><button id="close" data-aria="close" data-icon="close"></button></div>
+ <div id="body"></div>
+</dialog>
+<script type="module" src="js/app.js?v=20261215"></script>
+</body></html>

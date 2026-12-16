@@ -127,7 +127,7 @@ describe("bundle estático — integridade dos recursos locais", () => {
   });
 
   it("toda url() dos CSS da home existe em public/", () => {
-    const css = ["style.css", "story.css", "cinema.css", "command.css", "brand.css"]
+    const css = ["style.css", "story.css", "cinema.css", "command.css", "brand.css", "launch.css"]
       .map((f) => readFileSync(join(PUBLIC, f), "utf8"))
       .join("\n");
     const urls = [...css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)]
@@ -158,6 +158,9 @@ describe("bundle estático — lista FECHADA de arquivos (BLOQUEADO-FAYE 2026-10
    * SITE-I18N (2026-10-13): + `home-en.html`, `home-es.html`, `home-zh-CN.html`
    * (homes localizadas geradas em build), `home-i18n.js` (loader estático) e
    * `home-text.<locale>.js` ×4 (dicionários puros carregados sob demanda).
+   * MIN-783 (2026-12-15): + `launch.css`, `launch.js` (abertura do tablet industrial, importada
+   * sob demanda) e 5 mídias `assets/optimized/launch-*` (cabine, tela, marca e para-brisa).
+   * MIN-783 revisão (2026-12-16): + `launch-rules.js` (regras puras da abertura, testadas).
    * As variantes anteriores ficam disponíveis para páginas já abertas. Arquivo a mais (log, temporário,
    * dotfile) ou a menos QUEBRA este teste — é a trava. Mudou o bundle de
    * propósito? Regere `tests/fixtures/static-home-files.json` conscientemente. */
@@ -184,7 +187,7 @@ describe("bundle estático — lista FECHADA de arquivos (BLOQUEADO-FAYE 2026-10
   });
 
   it("o conjunto de arquivos do bundle é exatamente o inventário esperado", () => {
-    expect(EXPECTED.length).toBe(79);
+    expect(EXPECTED.length).toBe(87);
     expect(bundleFiles()).toEqual([...EXPECTED].sort());
   });
 });
