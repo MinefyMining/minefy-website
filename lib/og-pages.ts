@@ -1,5 +1,6 @@
 import type { Site } from "./site";
 import messages from "@/messages/pt-BR.json";
+import { AT10A_PAGES } from "./at10a-pages";
 
 /**
  * WHITELIST das imagens OG servidas por `/api/og/[slug]` (MIKE-REVISAO
@@ -19,6 +20,7 @@ export const OG_PAGES: Record<string, { title: string; site: Site }> = {
   "quem-somos": { title: messages.about.metadata.title, site: "mineracao" },
   projetos: { title: messages.projects.metadata.title, site: "mineracao" },
   privacidade: { title: messages.privacy.metadata.title, site: "mineracao" },
+  "seguranca-at-10a-pro": { title: AT10A_PAGES.seguranca.shortLabel + " · AT-10A PRO", site: "mineracao" },
   "agro-home": { title: messages.agrofy.metadata.title, site: "agro" },
   "agro-solucoes": { title: messages.agrofySolutions.metadata.title, site: "agro" },
   "agro-quem-somos": { title: messages.agrofyAbout.metadata.title, site: "agro" },

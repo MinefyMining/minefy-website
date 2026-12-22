@@ -4,6 +4,20 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        // Endereço curto da página de segurança de produto. Com um só
+        // produto, leva direto à página do AT-10A PRO. Temporário (307): vira
+        // índice quando houver mais produtos. Vale só nos hosts da Minefy
+        // (o Next ancora a regex do host com ^...$).
+        source: "/seguranca",
+        has: [{ type: "host", value: "(www\\.)?minefymining\\.com" }],
+        destination: "/seguranca/at-10a-pro",
+        permanent: false,
+      },
+    ];
+  },
   async headers() {
     return [
       {
