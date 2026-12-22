@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import createMiddleware from "next-intl/middleware";
 import { routing } from "./i18n/routing";
+import { AT10A_PAGES } from "./lib/at10a-pages";
 import {
   isBrandedHost,
   mapPathnameForSite,
@@ -111,6 +112,14 @@ export default async function proxy(request: NextRequest) {
       (externalPathname === "/agrofy" || externalPathname.startsWith("/agrofy/")))
   ) {
     response.headers.set("X-Robots-Tag", "noindex, follow");
+  }
+
+  // A página de segurança do AT-10A PRO só existe em português. O next-intl
+  // anuncia no header `Link` as alternativas en/es/zh-CN de toda rota, que
+  // aqui apontariam para traduções inexistentes. Nesta página o header sai;
+  // o canonical em português continua no <head>.
+  if (site === "mineracao" && unprefixed === AT10A_PAGES.seguranca.path) {
+    response.headers.delete("Link");
   }
 
   // Persist a `?site=` dev/preview override in a cookie: client-side

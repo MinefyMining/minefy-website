@@ -48,7 +48,7 @@ export default async function PrivacyPage({ params }: Props) {
             </p>
             <p>
               <strong className="text-foreground">Encarregado pelo Tratamento de Dados Pessoais (DPO):</strong>{" "}
-              Patryck Giovani (Encarregado Interino).{" "}
+              Patryck Giovani (Encarregado).{" "}
               <strong className="text-foreground">Contato:</strong>{" "}
               <a href="mailto:privacidade@minefymining.com" className="text-foreground underline underline-offset-4 hover:opacity-80 transition-opacity">
                 privacidade@minefymining.com

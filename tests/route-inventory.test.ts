@@ -56,6 +56,7 @@ describe("inventário de rotas (MIKE-ARQUITETURA 2.4)", () => {
       "/privacidade",
       "/projetos",
       "/quem-somos",
+      "/seguranca/at-10a-pro",
       "/solucoes",
       "/solucoes/agentes-autonomos",
       "/solucoes/ia-corporativa",
